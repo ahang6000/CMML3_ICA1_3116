@@ -1,0 +1,6 @@
+protocol,label,data_rows,expected_rows,start_time,last_sample_time,target_time,output_period,observables,monotonic_time,finite_key_metrics,complete_by_sampling
+single_theta,Single theta,201,201,0.0,20.0,20.0,0.1,132,yes,yes,yes
+ctheta,cTheta,251,251,0.0,50.0,50.0,0.2,132,yes,yes,yes
+hfs,HFS,201,201,0.0,20.0,20.0,0.1,132,yes,yes,yes
+weak_ltp,weakLTP,401,401,0.0,400.0,400.0,1.0,132,yes,yes,yes
+stheta,sTheta,618,618,0.0,1234.0,1235.0,2.0,132,yes,yes,yes

@@ -1,0 +1,41 @@
+protocol,label,metric,start,end,min,max,nonzero_points
+single_theta,Single theta,Synaptic_receptors,12.0,71.0,12.0,72.0,201
+single_theta,Single theta,AMPA_PSD,10.0,50.0,10.0,52.0,201
+single_theta,Single theta,S831_P,0.0,18.0,0.0,18.0,147
+single_theta,Single theta,S845_P,0.0,18.0,0.0,21.0,80
+single_theta,Single theta,Calcium_Levels,0.0,12.0,0.0,102.0,200
+single_theta,Single theta,Phos_CK_subunits,25.0,1985.0,25.0,1985.0,201
+single_theta,Single theta,CaGlu,0.0,0.0,0.0,0.0,0
+single_theta,Single theta,Glutamate_level,0.0,0.0,0.0,0.0,0
+ctheta,cTheta,Synaptic_receptors,12.0,70.0,12.0,71.0,251
+ctheta,cTheta,AMPA_PSD,10.0,57.0,10.0,58.0,251
+ctheta,cTheta,S831_P,0.0,0.0,0.0,27.0,199
+ctheta,cTheta,S845_P,0.0,4.0,0.0,24.0,187
+ctheta,cTheta,Calcium_Levels,0.0,6.0,0.0,95.0,250
+ctheta,cTheta,Phos_CK_subunits,25.0,4361.0,25.0,4361.0,251
+ctheta,cTheta,CaGlu,0.0,0.0,0.0,0.0,0
+ctheta,cTheta,Glutamate_level,0.0,0.0,0.0,0.0,0
+hfs,HFS,Synaptic_receptors,12.0,68.0,12.0,69.0,201
+hfs,HFS,AMPA_PSD,10.0,51.0,10.0,51.0,201
+hfs,HFS,S831_P,0.0,20.0,0.0,20.0,182
+hfs,HFS,S845_P,0.0,23.0,0.0,23.0,72
+hfs,HFS,Calcium_Levels,0.0,7.0,0.0,481.0,200
+hfs,HFS,Phos_CK_subunits,25.0,2121.0,25.0,2121.0,201
+hfs,HFS,CaGlu,0.0,0.0,0.0,0.0,0
+hfs,HFS,Glutamate_level,0.0,0.0,0.0,0.0,0
+weak_ltp,weakLTP,Synaptic_receptors,12.0,69.0,12.0,70.0,401
+weak_ltp,weakLTP,AMPA_PSD,10.0,55.0,10.0,60.0,401
+weak_ltp,weakLTP,S831_P,0.0,0.0,0.0,20.0,235
+weak_ltp,weakLTP,S845_P,0.0,0.0,0.0,23.0,269
+weak_ltp,weakLTP,Calcium_Levels,0.0,8.0,0.0,22.0,400
+weak_ltp,weakLTP,Phos_CK_subunits,25.0,5761.0,25.0,5781.0,401
+weak_ltp,weakLTP,CaGlu,0.0,0.0,0.0,0.0,0
+weak_ltp,weakLTP,Glutamate_level,0.0,0.0,0.0,0.0,0
+stheta,sTheta,Synaptic_receptors,12.0,56.0,12.0,72.0,618
+stheta,sTheta,AMPA_PSD,10.0,49.0,10.0,62.0,618
+stheta,sTheta,S831_P,0.0,12.0,0.0,27.0,603
+stheta,sTheta,S845_P,0.0,14.0,0.0,28.0,614
+stheta,sTheta,Calcium_Levels,0.0,7.0,0.0,82.0,614
+stheta,sTheta,Phos_CK_subunits,25.0,2015.0,25.0,2224.0,618
+stheta,sTheta,CaGlu,0.0,0.0,0.0,0.0,0
+stheta,sTheta,Glutamate_level,0.0,0.0,0.0,0.0,0

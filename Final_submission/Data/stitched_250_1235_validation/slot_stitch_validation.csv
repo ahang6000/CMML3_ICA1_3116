@@ -1,0 +1,5 @@
+model,protocol,overlap_points,first_overlap_t,last_overlap_t,orig_last_t,ext_last_t,status,stitched_rows,tail_rows_added,output_csv
+slot,ctheta,51,0.0,50.0,50.0,1235.0,validated,1436,1185,/Users/zhaochenghang/Desktop/CMML_pj/final version/final_250_stitched1235/stitched/slot/calcium_only_uniform1235/ctheta/slot_ctheta_calcium_only_250_stitched1235.csv
+slot,hfs,21,0.0,20.0,20.0,1235.0,validated,1416,1215,/Users/zhaochenghang/Desktop/CMML_pj/final version/final_250_stitched1235/stitched/slot/calcium_only_uniform1235/hfs/slot_hfs_calcium_only_250_stitched1235.csv
+slot,single_theta,21,0.0,20.0,20.0,1235.0,validated,1416,1215,/Users/zhaochenghang/Desktop/CMML_pj/final version/final_250_stitched1235/stitched/slot/calcium_only_uniform1235/single_theta/slot_single_theta_calcium_only_250_stitched1235.csv
+slot,weak_ltp,401,0.0,400.0,400.0,1235.0,validated,1236,835,/Users/zhaochenghang/Desktop/CMML_pj/final version/final_250_stitched1235/stitched/slot/calcium_only_uniform1235/weak_ltp/slot_weak_ltp_calcium_only_250_stitched1235.csv

@@ -1,0 +1,31 @@
+version,model_key,model,protocol_key,protocol,peak_delta_psd,endpoint_delta_psd,persistence_ratio
+60,slot,Slot,single_theta,Single theta,40.0,17.0,0.425
+60,slot,Slot,ctheta,cTheta,42.0,30.0,0.7142857142857143
+60,slot,Slot,stheta,sTheta,46.0,31.0,0.6739130434782609
+60,slot,Slot,weak_ltp,weakLTP,37.0,19.0,0.5135135135135135
+60,slot,Slot,hfs,HFS,38.0,22.0,0.5789473684210527
+60,exocytosis,Exocytosis,single_theta,Single theta,35.0,6.0,0.17142857142857143
+60,exocytosis,Exocytosis,ctheta,cTheta,55.0,8.0,0.14545454545454545
+60,exocytosis,Exocytosis,stheta,sTheta,51.0,11.0,0.21568627450980393
+60,exocytosis,Exocytosis,weak_ltp,weakLTP,53.0,4.0,0.07547169811320754
+60,exocytosis,Exocytosis,hfs,HFS,43.0,1.0,0.023255813953488372
+60,receptor,Receptor,single_theta,Single theta,47.0,12.0,0.2553191489361702
+60,receptor,Receptor,ctheta,cTheta,50.0,11.0,0.22
+60,receptor,Receptor,stheta,sTheta,49.0,16.0,0.32653061224489793
+60,receptor,Receptor,weak_ltp,weakLTP,28.0,14.0,0.5
+60,receptor,Receptor,hfs,HFS,50.0,11.0,0.22
+250,slot,Slot,single_theta,Single theta,42.0,23.0,0.5476190476190477
+250,slot,Slot,ctheta,cTheta,43.0,30.0,0.6976744186046512
+250,slot,Slot,stheta,sTheta,40.0,31.0,0.775
+250,slot,Slot,weak_ltp,weakLTP,41.0,36.0,0.8780487804878049
+250,slot,Slot,hfs,HFS,40.0,20.0,0.5
+250,exocytosis,Exocytosis,single_theta,Single theta,4.0,4.0,1.0
+250,exocytosis,Exocytosis,ctheta,cTheta,20.0,20.0,1.0
+250,exocytosis,Exocytosis,stheta,sTheta,58.0,10.0,0.1724137931034483
+250,exocytosis,Exocytosis,weak_ltp,weakLTP,63.0,63.0,1.0
+250,exocytosis,Exocytosis,hfs,HFS,3.0,3.0,1.0
+250,receptor,Receptor,single_theta,Single theta,5.0,5.0,1.0
+250,receptor,Receptor,ctheta,cTheta,38.0,38.0,1.0
+250,receptor,Receptor,stheta,sTheta,41.0,7.0,0.17073170731707318
+250,receptor,Receptor,weak_ltp,weakLTP,42.0,18.0,0.42857142857142855
+250,receptor,Receptor,hfs,HFS,7.0,7.0,1.0

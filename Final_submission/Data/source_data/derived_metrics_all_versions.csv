@@ -1,0 +1,31 @@
+version,model,model_key,protocol,protocol_key,peak_delta_synaptic,endpoint_delta_synaptic,persistence_ratio,peak_delta_psd,endpoint_delta_psd,psd_capture_ratio,peak_delta_s831,endpoint_delta_s831,peak_delta_s845,endpoint_delta_s845
+250,Slot,slot,Single theta,single_theta,50.0,32.0,0.64,42.0,23.0,0.41,27.0,4.0,28.0,1.0
+250,Slot,slot,cTheta,ctheta,50.0,35.0,0.7,43.0,30.0,0.48,26.5,3.0,24.0,3.0
+250,Slot,slot,sTheta,stheta,50.0,35.0,0.7,40.0,31.0,0.49,26.0,12.0,25.0,12.0
+250,Slot,slot,weakLTP,weak_ltp,50.0,44.0,0.88,41.0,37.0,0.55,28.0,7.0,23.0,7.0
+250,Slot,slot,HFS,hfs,49.0,27.0,0.5510204081632653,40.0,20.0,0.38,24.0,4.0,28.0,-1.0
+250,Receptor,receptor,Single theta,single_theta,8.05,8.0,0.9937888198757763,5.0,5.0,0.20967741935483872,8.0,7.0,4.0,4.0
+250,Receptor,receptor,cTheta,ctheta,42.0,42.0,1.0,38.0,38.0,0.7580645161290323,9.0,1.0,17.0,8.0
+250,Receptor,receptor,sTheta,stheta,44.0,12.0,0.2727272727272727,41.0,7.0,0.9516129032258065,18.0,-5.0,31.0,23.0
+250,Receptor,receptor,weakLTP,weak_ltp,48.5,17.0,0.35051546391752575,42.0,18.0,1.0,8.0,-11.0,13.0,4.0
+250,Receptor,receptor,HFS,hfs,10.4,10.0,0.9615384615384615,7.0,7.0,0.24193548387096775,6.0,6.0,8.0,8.0
+250,Exocytosis,exocytosis,Single theta,single_theta,4.0,3.0,0.75,4.0,4.0,0.6190476190476191,4.5,4.0,5.0,4.0
+250,Exocytosis,exocytosis,cTheta,ctheta,19.0,19.0,1.0,20.0,20.0,0.675,5.0,0.0,8.0,3.0
+250,Exocytosis,exocytosis,sTheta,stheta,60.0,15.0,0.25,58.0,10.0,0.32727272727272727,23.0,6.0,29.0,-2.0
+250,Exocytosis,exocytosis,weakLTP,weak_ltp,67.0,62.0,0.9253731343283582,63.0,63.0,1.0,7.0,0.0,7.0,1.0
+250,Exocytosis,exocytosis,HFS,hfs,2.0,1.0,0.5,3.0,3.0,0.5454545454545454,3.4000000000000004,2.0,5.0,3.0
+60,Slot,slot,Single theta,single_theta,46.0,23.0,0.5,40.0,16.0,0.33,26.0,2.0,24.0,7.0
+60,Slot,slot,cTheta,ctheta,50.0,33.0,0.66,42.0,29.0,0.46,29.0,3.0,24.0,8.0
+60,Slot,slot,sTheta,stheta,53.0,40.0,0.7547169811320755,46.0,31.0,0.48,27.0,22.0,25.0,13.0
+60,Slot,slot,weakLTP,weak_ltp,44.0,25.0,0.5681818181818182,37.0,19.0,0.36,23.0,1.0,25.0,0.0
+60,Slot,slot,HFS,hfs,46.0,28.0,0.6086956521739131,38.0,22.0,0.39,26.0,-1.0,28.0,2.0
+60,Receptor,receptor,Single theta,single_theta,54.0,11.0,0.2037037037037037,47.0,12.0,0.9193548387096774,21.0,3.0,26.0,1.0
+60,Receptor,receptor,cTheta,ctheta,53.5,14.0,0.2616822429906542,50.0,11.0,0.9032258064516129,15.0,4.0,25.0,6.0
+60,Receptor,receptor,sTheta,stheta,54.0,15.0,0.2777777777777778,49.0,16.0,0.9838709677419355,21.0,-5.0,33.0,21.0
+60,Receptor,receptor,weakLTP,weak_ltp,35.0,15.0,0.42857142857142855,28.0,14.0,0.9516129032258065,18.0,6.0,33.0,5.0
+60,Receptor,receptor,HFS,hfs,55.0,14.0,0.2545454545454545,50.0,11.0,0.9032258064516129,23.0,1.0,25.0,3.0
+60,Exocytosis,exocytosis,Single theta,single_theta,36.0,3.0,0.08333333333333333,35.0,6.0,0.2,17.0,0.0,19.0,1.0
+60,Exocytosis,exocytosis,cTheta,ctheta,56.0,8.0,0.14285714285714285,55.0,8.0,0.22916666666666666,25.0,0.0,26.0,2.0
+60,Exocytosis,exocytosis,sTheta,stheta,56.0,11.0,0.19642857142857142,51.0,11.0,0.25,25.0,6.0,23.0,3.0
+60,Exocytosis,exocytosis,weakLTP,weak_ltp,55.0,3.0,0.05454545454545454,53.0,4.0,0.1346153846153846,26.0,0.0,26.0,0.0
+60,Exocytosis,exocytosis,HFS,hfs,44.0,1.0,0.022727272727272728,43.0,1.0,0.08333333333333333,21.0,0.0,21.0,-1.0

@@ -1,0 +1,3013 @@
+// "uuid" : "608403473"
+%def: "seed" "60902"
+%def: "dumpIfDeadlocked" "true"
+%def: "maxConsecutiveClash" "3"
+%def: "progressBarSize" "70"
+%def: "progressBarSymbol" "#"
+%def: "plotPeriod" "2" "t.u."
+%def: "outputFileName" "receptor_baseline_no_protocol_60queue.csv"
+
+%agent:
+  AMPAR_1(S831{u p pp ppp pppp} S845{u p pp ppp pppp} S818{u p pp ppp pppp}
+          Open{B S M L} Glu{g0 g1 g2 g3 g4} Anchor{endo X EZ PSD}
+          K868{u0 u1 u2 u3 u4 u5} DUB Nedd4)
+%agent:
+  AMPAR_12(S831{u p pp}[b.PP1 T286.CK] S845{u p pp}[b.PP1 b.PKA b.CaNAB]
+           S880{u p pp}[b.PP2A Calcium.PKC] Y876{u p pp}[b.SFK b.PTPMEG]
+           S818{u p pp}[b.PP2A Calcium.PKC] Open{B S M L} Glu{g0 g1 g2 g3 g4}
+           Anchor{endo X EZ PSD} K868{u0 u1 u2 u3 u4 u5}
+           K870{u0 u1 u2 u3 u4 u5} K882{u0 u1 u2 u3 u4 u5} DUB[AMPAR.DUB]
+           Nedd4[AMPAR.Nedd4] RNF[AMPAR.RNF] pick1[ampa.PICK1]
+           grip[ampa.GRIP] nsf)
+%agent:
+  AMPAR_23(S880{u p pp}[b.PP2A Calcium.PKC] Y876{u p pp}[b.SFK b.PTPMEG]
+           Open{B S M L} Glu{g0 g1 g2 g3 g4} Anchor{endo X EZ PSD}
+           K870{u0 u1 u2 u3 u4 u5} K882{u0 u1 u2 u3 u4 u5} DUB[AMPAR.DUB]
+           Nedd4 RNF[AMPAR.RNF] pick1[ampa.PICK1] grip[ampa.GRIP] nsf)
+%agent: Glutamate()
+%agent: PSD()
+%agent: PP1(b[S831.AMPAR_12 S845.AMPAR_12 Phos.I1 T286.CK])
+%agent: PKA(b[S845.AMPAR_12 b.PKA_Inhibitor] Active{i a}[Phos.I1])
+%agent: I1(Phos{u p}[b.PP1 Active.PKA b.PP2A b.CaNAB] b[b.PP2A b.CaNAB])
+%agent: PP2A(b[S880.AMPAR_12 S818.AMPAR_12 S880.AMPAR_23 Phos.I1 b.I1])
+%agent: Random()
+%agent: Ca(b)
+%agent: CaM(ck[cam.CK] calcium{c0 c1 c2 c3 c4}[calcium.CaNAB])
+%agent:
+  CaNAB(b[S845.AMPAR_12 Phos.I1 b.I1] calcium{c0 c1 c2 c3 c4}[calcium.CaM])
+%agent: cAMP()
+%agent: AC1()
+%agent: AC2()
+%agent: PDE()
+%agent: R2C2(cAMP{c0 c1 c2 c3 c4} C{c0 c1 c2})
+%agent: PKA_Inhibitor(b[b.PKA])
+%agent:
+  CK(a[b.CK] b[a.CK] c[d.CK] d[c.CK] cam[ck.CaM] nedd4
+     T286{u p pp}[S831.AMPAR_12 b.PP1 CK.RNF Cdomain.Nedd4] T305{u p pp}
+     T306{u p pp})
+%agent: PP(dp)
+%agent: GRIP(ampa[grip.AMPAR_12 grip.AMPAR_23])
+%agent: PICK1(ampa[pick1.AMPAR_12 pick1.AMPAR_23] pkc[pick1.PKC])
+%agent:
+  PKC(pick1[pkc.PICK1]
+      Calcium{c0 c1 c2 c3}[S880.AMPAR_12 S818.AMPAR_12 S880.AMPAR_23]
+      Location{Endo Membrane})
+%agent: NSF(ampa)
+%agent: SFK(b[Y876.AMPAR_12 Y876.AMPAR_23])
+%agent: PTPMEG(b[Y876.AMPAR_12 Y876.AMPAR_23])
+%agent:
+  RNF(CK{Active Inactive}[T286.CK] E2[RNF.E2]
+      AMPAR[RNF.AMPAR_12 RNF.AMPAR_23] s{u0 u1})
+%agent: E1(s{u0 u1} E2[E1.E2])
+%agent: E2(E1[E2.E1] s{u0 u1} Nedd4[E2.Nedd4] RNF[E2.RNF])
+%agent:
+  Nedd4(Cdomain{Active Inactive}[T286.CK] E2[Nedd4.E2] s{u0 u1}
+        AMPAR[Nedd4.AMPAR_12])
+%agent: DUB(AMPAR[DUB.AMPAR_12 DUB.AMPAR_23])
+%agent: GluA1(b)
+%agent: GluA2(b)
+%agent: GluA3(b)
+%agent: GluA1A1(b)
+%agent: GluA1A2(b)
+%agent: GluA2A3(b)
+
+%var:/*0*/ 'NA' 6.022e+23
+%var:/*1*/ 'V' 1e-16
+%var:/*2*/ 'V_PSD' 1e-17
+%var:/*3*/ 'Theta' 60220000.
+%var:/*4*/ 'Theta_PSD' 6022000.
+%var:/*5*/ 'Ubq' 0.02
+%var:/*6*/ 'Tag' 0.005
+%var:/*7*/ 'PSD_removal' 0
+%var:/*8*/ 'PKA_Inhib' 8.96703752906e-07
+%var:/*9*/ 'Activate_PKA' 0.0830288940551
+%var:/*10*/ 'Inhibit_PKA' 0
+%var:/*11*/ 'Glu_Remove' 9963.46728662
+%var:/*12*/ 'Glu_Release' 0
+%var:/*13*/ 'Random_In' 0.830288940551
+%var:/*14*/ 'Random_Out' 747.260046496
+%var:/*15*/ 'endo' 0.01
+%var:/*16*/ 'breakdown' 0.01
+%var:/*17*/ 'Bkoff' 4495
+%var:/*18*/ 'Bkon' 0.0830288940551
+%var:/*19*/ 'BSc' 0.0601
+%var:/*20*/ 'p' 0.5
+%var:/*21*/ 'BSk4' 300000
+%var:/*22*/ 'BSk3' 73545.9040328
+%var:/*23*/ 'BSk2' 18030.
+%var:/*24*/ 'BSk1' 4420.10883237
+%var:/*25*/ 'BSk0' 1083.603
+%var:/*26*/ 'Skoff' 270.4
+%var:/*27*/ 'Skon' 0.0830288940551
+%var:/*28*/ 'SMc' 0.0616
+%var:/*29*/ 'SBk4' 860
+%var:/*30*/ 'SBk3' 3508.01317073
+%var:/*31*/ 'SBk2' 14309.484193
+%var:/*32*/ 'SBk1' 58369.6035063
+%var:/*33*/ 'SBk0' 238094.578919
+%var:/*34*/ 'SMk4' 20000
+%var:/*35*/ 'SMk3' 4963.8694584
+%var:/*36*/ 'SMk2' 1232.
+%var:/*37*/ 'SMk1' 305.774358637
+%var:/*38*/ 'SMk0' 75.8912
+%var:/*39*/ 'Mkoff' 16.65
+%var:/*40*/ 'Mkon' 0.0830288940551
+%var:/*41*/ 'MLc' 0.069
+%var:/*42*/ 'MSk4' 145
+%var:/*43*/ 'MSk3' 584.221648918
+%var:/*44*/ 'MSk2' 2353.8961039
+%var:/*45*/ 'MSk1' 9484.11767725
+%var:/*46*/ 'MSk0' 38212.5990892
+%var:/*47*/ 'MLk4' 50000
+%var:/*48*/ 'MLk3' 13133.9255366
+%var:/*49*/ 'MLk2' 3450.
+%var:/*50*/ 'MLk1' 906.240862023
+%var:/*51*/ 'MLk0' 238.05
+%var:/*52*/ 'Lkoff' 1.149
+%var:/*53*/ 'Lkon' 0.0830288940551
+%var:/*54*/ 'LMk4' 691
+%var:/*55*/ 'LMk3' 2630.59204225
+%var:/*56*/ 'LMk2' 10014.4927536
+%var:/*57*/ 'LMk1' 38124.5223515
+%var:/*58*/ 'LMk0' 145137.576139
+%var:/*59*/ 'pp1_s831_k1' 0.0145296932913
+%var:/*60*/ 'pp1_s831_k2' 1.4
+%var:/*61*/ 'pp1_s831_k3' 0.35
+%var:/*62*/ 'pp1_s845_k1' 0.0145297210229
+%var:/*63*/ 'pp1_s845_k2' 0.68
+%var:/*64*/ 'pp1_s845_k3' 0.17
+%var:/*65*/ 'pka_k1' 0.0664212553969
+%var:/*66*/ 'pka_k2' 24
+%var:/*67*/ 'pka_k3' 6
+%var:/*68*/ 'camkii_k1' 0.000461268515443
+%var:/*69*/ 'camkii_k2' 2
+%var:/*70*/ 'camkii_k3' 0.5
+%var:/*71*/ 'pp2b_k1' 0.0334079294254
+%var:/*72*/ 'pp2b_k2' 8
+%var:/*73*/ 'pp2b_k3' 2
+%var:/*74*/ 'PKA_I1_k1' 0.0996346728662
+%var:/*75*/ 'PKA_I1_k2' 36
+%var:/*76*/ 'PKA_I1_k3' 9
+%var:/*77*/ 'PP2A_I1_k1' 0.0103851046164
+%var:/*78*/ 'PP2A_I1_k2' 8
+%var:/*79*/ 'PP2A_I1_k3' 2
+%var:/*80*/ 'PP2A_PP1_I1_k1' 0.0103851046164
+%var:/*81*/ 'PP2A_PP1_I1_k2' 8
+%var:/*82*/ 'PP2A_PP1_I1_k3' 2
+%var:/*83*/ 'PP2B_I1_k1' 0.000567917635337
+%var:/*84*/ 'PP2B_I1_k2' 0.14
+%var:/*85*/ 'PP2B_I1_k3' 0.03
+%var:/*86*/ 'PP2B_PP1_I1_k1' 0.000567917635337
+%var:/*87*/ 'PP2B_PP1_I1_k2' 0.14
+%var:/*88*/ 'PP2B_PP1_I1_k3' 0.03
+%var:/*89*/ 'Basal_12' 66
+%var:/*90*/ 'Basal_23' 19
+%var:/*91*/ 'X_12' 12
+%var:/*92*/ 'X_23' 3
+%var:/*93*/ 'Glu' 0
+%var:/*94*/ 'PKA' 0
+%var:/*95*/ 'PP1' 108
+%var:/*96*/ 'PSD_slots' 0
+%var:/*97*/ 'x' 0.896712055795
+%var:/*98*/ 'y' 1.24543341083
+%var:/*99*/ 'cAMP_synth' 0.5
+%var:/*100*/ 'cAMP_breakdown' 0.830288940551
+%var:/*101*/ 'Ca_synth' 200
+%var:/*102*/ 'Ca_breakdown' 44.8356027898
+%var:/*103*/ 'CaM_binding' 0.0697
+%var:/*104*/ 'CaM_unbinding' 0.126
+%var:/*105*/ 'pp1_binding' 0.008303
+%var:/*106*/ 'pp1_unbinding' 50
+%var:/*107*/ 'ck2_dephos' 1
+%var:/*108*/ 'ampar_grip_on' 0.0913317834606
+%var:/*109*/ 'ampar_grip_off' 0.3
+%var:/*110*/ 'ampar_grip_offPS' 70
+%var:/*111*/ 'ampar_pick_on' 0.0116240451677
+%var:/*112*/ 'ampar_pick_off' 5
+%var:/*113*/ 'ampar_pick_onstar' 0.464961806709
+%var:/*114*/ 'grip_pick_on' 0.16605778811
+%var:/*115*/ 'grip_pick_off' 5
+%var:/*116*/ 'ansf_on' 0.016605778811
+%var:/*117*/ 'ansf_off' 5
+%var:/*118*/ 'diff_psd_x' 0.05
+%var:/*119*/ 'diff_x_psd' 0.065
+%var:/*120*/ 'diff_x_ez' 0.05
+%var:/*121*/ 'diff_ez_x' 0.0065
+%var:/*122*/ 'ampa_endo' 0.03
+%var:/*123*/ 'ampa_exo' 0.045
+%var:/*124*/ 'pkc_act' 0
+%var:/*125*/ 'pkc_deact' 0.5
+%var:/*126*/ 'pick_pkc_on' 0.0996346728662
+%var:/*127*/ 'pick_pkc_off' 1
+%var:/*128*/ 'pkc_k1' 0.117187927599
+%var:/*129*/ 'pkc_k2' 18.8
+%var:/*130*/ 'pkc_k3' 4.7
+%var:/*131*/ 'pkc_s818' 0.00309709398871
+%var:/*132*/ 's880_pp2a_k1' 0.0063868316174
+%var:/*133*/ 's880_pp2a_k2' 2.4
+%var:/*134*/ 's880_pp2a_k3' 0.6
+%var:/*135*/ 'sfk_k1' 0.237225406842
+%var:/*136*/ 'sfk_k2' 40
+%var:/*137*/ 'sfk_k3' 10
+%var:/*138*/ 'ptpmeg_k1' 0.0585460146131
+%var:/*139*/ 'ptpmeg_k2' 22
+%var:/*140*/ 'ptpmeg_k3' 5.5
+%var:/*141*/ 'pkc_to_membrane' 420
+%var:/*142*/ 'pkc_to_endo' 8400
+%var:/*143*/ 'pkc_to_endo_ca' 4200
+%var:/*144*/ 'pkc_to_endo_2ca' 0.017
+%var:/*145*/ 'pkc_to_endo_3ca' 0.0017
+%var:/*146*/ 'pkc_23ca' 0.754732646961
+%var:/*147*/ 'pkc_1ca' 18.4490202591
+%var:/*148*/ 'pkc_ca_off' 1000
+%var:/*149*/ 'pkc_ca_off_2' 2
+%var:/*150*/ 'pkc_ca_off_3' 0.12
+%var:/*151*/ 'GRIP' 80
+%var:/*152*/ 'PICK1' 80
+%var:/*153*/ 'PKC' 40
+%var:/*154*/ 'SFK' 40
+%var:/*155*/ 'NSF' 133
+%var:/*156*/ 'PTPMEG' 133
+%var:/*157*/ 'PP2A' 67
+%var:/*158*/ 'RNFCK_assoc' 0.000461268515443
+%var:/*159*/ 'RNFCK_dissoc' 2
+%var:/*160*/ 'RNF_Activate' 0.5
+%var:/*161*/ 'A' 6.022e+14
+%var:/*162*/ 'AV' 0.06022
+%var:/*163*/ 'E1 activation rate' 0.16605778811
+%var:/*164*/ 'E1 deactivation rate' 0.1
+%var:/*165*/ 'E1 association rate' 0.16605778811
+%var:/*166*/ 'E1 dissociation rate' 0.1
+%var:/*167*/ 'E1 ub transfer rate' 0.2
+%var:/*168*/ 'E2 association rate' 0.16605778811
+%var:/*169*/ 'E2 dissociation rate' 0.1
+%var:/*170*/ 'E2 ub transfer rate' 0.2
+%var:/*171*/ 'E3 bind rate' 0.0332115576221
+%var:/*172*/ 'E3 dissociation rate' 0.7
+%var:/*173*/ 'kub1' 0.002
+%var:/*174*/ 'kub2' 0.04
+%var:/*175*/ 'kub3' 0.04
+%var:/*176*/ 'kub4' 0.04
+%var:/*177*/ 'kub5' 0.04
+%var:/*178*/ 'DUB bind rate' 9.96346728662
+%var:/*179*/ 'DUB dissociation rate' 0.043
+%var:/*180*/ 'kdub' 0.054
+%var:/*181*/ 'ks' 0.08
+%var:/*182*/ 'kd' 0.01
+%var:/*183*/ 'kb' 0.0001
+%var:/*184*/ 'Nedd4_assoc' 0.000461268515443
+%var:/*185*/ 'Nedd4_dissoc' 2
+%var:/*186*/ 'Nedd4_Activate' 5
+%var:/*187*/ 'Basal' |AMPAR_12(Open{B} Anchor{PSD})|
+%var:/*188*/ 'Small' |AMPAR_12(Open{S} Anchor{PSD})|
+%var:/*189*/ 'Medium' |AMPAR_12(Open{M} Anchor{PSD})|
+%var:/*190*/ 'Large' |AMPAR_12(Open{L} Anchor{PSD})|
+%var:/*191*/ 'B0' |AMPAR_12(Open{B} Glu{g0} Anchor{PSD})|
+%var:/*192*/ 'B1' |AMPAR_12(Open{B} Glu{g1})|
+%var:/*193*/ 'B2' |AMPAR_12(Open{B} Glu{g2})|
+%var:/*194*/ 'B3' |AMPAR_12(Open{B} Glu{g3})|
+%var:/*195*/ 'B4' |AMPAR_12(Open{B} Glu{g4})|
+%var:/*196*/ 'S0' |AMPAR_12(Open{S} Glu{g0} Anchor{PSD})|
+%var:/*197*/ 'S1' |AMPAR_12(Open{S} Glu{g1})|
+%var:/*198*/ 'S2' |AMPAR_12(Open{S} Glu{g2})|
+%var:/*199*/ 'S3' |AMPAR_12(Open{S} Glu{g3})|
+%var:/*200*/ 'S4' |AMPAR_12(Open{S} Glu{g4})|
+%var:/*201*/ 'M0' |AMPAR_12(Open{M} Glu{g0} Anchor{PSD})|
+%var:/*202*/ 'M1' |AMPAR_12(Open{M} Glu{g1})|
+%var:/*203*/ 'M2' |AMPAR_12(Open{M} Glu{g2})|
+%var:/*204*/ 'M3' |AMPAR_12(Open{M} Glu{g3})|
+%var:/*205*/ 'M4' |AMPAR_12(Open{M} Glu{g4})|
+%var:/*206*/ 'L0' |AMPAR_12(Open{L} Glu{g0} Anchor{PSD})|
+%var:/*207*/ 'L1' |AMPAR_12(Open{L} Glu{g1})|
+%var:/*208*/ 'L2' |AMPAR_12(Open{L} Glu{g2})|
+%var:/*209*/ 'L3' |AMPAR_12(Open{L} Glu{g3})|
+%var:/*210*/ 'L4' |AMPAR_12(Open{L} Glu{g4})|
+%var:/*211*/ 'S0_p' |AMPAR_12(S845{p} Open{S} Glu{g0} Anchor{PSD})|
+%var:/*212*/ 'S1_p' |AMPAR_12(S845{p} Open{S} Glu{g1} Anchor{PSD})|
+%var:/*213*/ 'S2_p' |AMPAR_12(S845{p} Open{S} Glu{g2} Anchor{PSD})|
+%var:/*214*/ 'S3_p' |AMPAR_12(S845{p} Open{S} Glu{g3} Anchor{PSD})|
+%var:/*215*/ 'S4_p' |AMPAR_12(S845{p} Open{S} Glu{g4} Anchor{PSD})|
+%var:/*216*/ 'M0_p' |AMPAR_12(S845{p} Open{M} Glu{g0} Anchor{PSD})|
+%var:/*217*/ 'M1_p' |AMPAR_12(S845{p} Open{M} Glu{g1} Anchor{PSD})|
+%var:/*218*/ 'M2_p' |AMPAR_12(S845{p} Open{M} Glu{g2} Anchor{PSD})|
+%var:/*219*/ 'M3_p' |AMPAR_12(S845{p} Open{M} Glu{g3} Anchor{PSD})|
+%var:/*220*/ 'M4_p' |AMPAR_12(S845{p} Open{M} Glu{g4} Anchor{PSD})|
+%var:/*221*/ 'L0_p' |AMPAR_12(S845{p} Open{L} Glu{g0} Anchor{PSD})|
+%var:/*222*/ 'L1_p' |AMPAR_12(S845{p} Open{L} Glu{g1} Anchor{PSD})|
+%var:/*223*/ 'L2_p' |AMPAR_12(S845{p} Open{L} Glu{g2} Anchor{PSD})|
+%var:/*224*/ 'L3_p' |AMPAR_12(S845{p} Open{L} Glu{g3} Anchor{PSD})|
+%var:/*225*/ 'L4_p' |AMPAR_12(S845{p} Open{L} Glu{g4} Anchor{PSD})|
+%var:/*226*/ 'S0_pp' |AMPAR_12(S845{pp} Open{S} Glu{g0} Anchor{PSD})|
+%var:/*227*/ 'S1_pp' |AMPAR_12(S845{pp} Open{S} Glu{g1} Anchor{PSD})|
+%var:/*228*/ 'S2_pp' |AMPAR_12(S845{pp} Open{S} Glu{g2} Anchor{PSD})|
+%var:/*229*/ 'S3_pp' |AMPAR_12(S845{pp} Open{S} Glu{g3} Anchor{PSD})|
+%var:/*230*/ 'S4_pp' |AMPAR_12(S845{pp} Open{S} Glu{g4} Anchor{PSD})|
+%var:/*231*/ 'M0_pp' |AMPAR_12(S845{pp} Open{M} Glu{g0} Anchor{PSD})|
+%var:/*232*/ 'M1_pp' |AMPAR_12(S845{pp} Open{M} Glu{g1} Anchor{PSD})|
+%var:/*233*/ 'M2_pp' |AMPAR_12(S845{pp} Open{M} Glu{g2} Anchor{PSD})|
+%var:/*234*/ 'M3_pp' |AMPAR_12(S845{pp} Open{M} Glu{g3} Anchor{PSD})|
+%var:/*235*/ 'M4_pp' |AMPAR_12(S845{pp} Open{M} Glu{g4} Anchor{PSD})|
+%var:/*236*/ 'L0_pp' |AMPAR_12(S845{pp} Open{L} Glu{g0} Anchor{PSD})|
+%var:/*237*/ 'L1_pp' |AMPAR_12(S845{pp} Open{L} Glu{g1} Anchor{PSD})|
+%var:/*238*/ 'L2_pp' |AMPAR_12(S845{pp} Open{L} Glu{g2} Anchor{PSD})|
+%var:/*239*/ 'L3_pp' |AMPAR_12(S845{pp} Open{L} Glu{g3} Anchor{PSD})|
+%var:/*240*/ 'L4_pp' |AMPAR_12(S845{pp} Open{L} Glu{g4} Anchor{PSD})|
+%var:/*241*/ 'Glu_Trigger' |Random()|
+%var:/*242*/ 'Glutamate_level' |Glutamate()|
+%var:/*243*/ 'CaGlu' ((((((((((((((0.015 * S1) + (0.06 * S2)) + (0.105 * S3)) + (0.15 * S4)) + (0.03 * M1)) + (0.12 * M2)) + (0.21 * M3)) + (0.3 * M4)) + (0.045 * L1)) + (0.18 * L2)) + (0.315 * L3)) + (0.45 * L4)) + (1.5 * ((((((((((((0.015 * S1_p) + (0.06 * S2_p)) + (0.105 * S3_p)) + (0.15 * S4_p)) + (0.03 * M1_p)) + (0.12 * M2_p)) + (0.21 * M3_p)) + (0.3 * M4_p)) + (0.045 * L1_p)) + (0.18 * L2_p)) + (0.315 * L3_p)) + (0.45 * L4_p)))) + (2 * ((((((((((((0.015 * S1_pp) + (0.06 * S2_pp)) + (0.105 * S3_pp)) + (0.15 * S4_pp)) + (0.03 * M1_pp)) + (0.12 * M2_pp)) + (0.21 * M3_pp)) + (0.3 * M4_pp)) + (0.045 * L1_pp)) + (0.18 * L2_pp)) + (0.315 * L3_pp)) + (0.45 * L4_pp))))
+%var:/*244*/ 'S831_P' |AMPAR_12(S831{p} Anchor{PSD})|
+%var:/*245*/ 'S831_PP' |AMPAR_12(S831{pp} Anchor{PSD})|
+%var:/*246*/ 'S831_u' |AMPAR_12(S831{u} Anchor{PSD})|
+%var:/*247*/ 'S845_P' |AMPAR_12(S845{p} Anchor{PSD})|
+%var:/*248*/ 'S845_PP' |AMPAR_12(S845{pp} Anchor{PSD})|
+%var:/*249*/ 'S845_u' |AMPAR_12(S845{u} Anchor{PSD})|
+%var:/*250*/ 'S818_u' |AMPAR_12(S818{u} Anchor{PSD})|
+%var:/*251*/ 'S818_p' |AMPAR_12(S818{p} Anchor{PSD})|
+%var:/*252*/ 'S818_pp' |AMPAR_12(S818{pp} Anchor{PSD})|
+%var:/*253*/ 'I1_P' |I1(Phos{p})|
+%var:/*254*/ 'I1_u' |I1(Phos{u})|
+%var:/*255*/ 'PKA_a' |PKA(Active{a})|
+%var:/*256*/ 'PKA_i' |PKA(Active{i})|
+%var:/*257*/ 'Conductance_S845_measure' ((S845_u + (1.5 * S845_P)) + (2 * S845_PP))
+%var:/*258*/ 'Conductance_S831_measure' (((3 * |AMPAR_12(S831{u} Anchor{PSD})|) + (4 * |AMPAR_12(S831{p} Anchor{PSD})|)) + (8 * |AMPAR_12(S831{pp} Anchor{PSD})|))
+%var:/*259*/ 'Slots' |PSD()|
+%var:/*260*/ 'Synaptic_12' |AMPAR_12(Anchor{PSD})|
+%var:/*261*/ 'Synaptic_23' |AMPAR_23(Anchor{PSD})|
+%var:/*262*/ 'Synaptic_receptors' (Synaptic_12 + Synaptic_23)
+%var:/*263*/ 'PP2B' |CaM(calcium{c4}[1]), CaNAB(calcium{c4}[1])|
+%var:/*264*/ 'Calcium_Levels' |Ca()|
+%var:/*265*/ 'R2C2_total' |R2C2()|
+%var:/*266*/ 'cAMP_levels' |cAMP()|
+%var:/*267*/ 'Active_CaM' |CaM(calcium{c4})|
+%var:/*268*/ 'Phos_CK_subunits' |CK(T286{p})|
+%var:/*269*/ 'Phos_CK_hexamers' (|CK(a[1] b[2] T286{p}), CK(a[2] b[3] T286{p}), CK(a[3] b[4] T286{p}), CK(a[4] b[5] T286{p}), CK(a[5] b[6] T286{p}), CK(a[6] b[1] T286{p})| / 6)
+%var:/*270*/ 'Free_PP' |PP1(b[.])|
+%var:/*271*/ 'CaM_CaMKII_C4' |CaM(ck[1] calcium{c4}), CK(cam[1])|
+%var:/*272*/ 'CaMKII_CaM' |CaM(ck[1]), CK(cam[1])|
+%var:/*273*/ 'CaM_CaMKII_all' |CaM(ck[1]), CK(cam[1])|
+%var:/*274*/ 'GRIP_level' |GRIP(ampa[.])|
+%var:/*275*/ 'GRIP_total' |GRIP()|
+%var:/*276*/ 'PICK1_level' |PICK1(ampa[.] pkc[.])|
+%var:/*277*/ 'actPKC_level' |PKC(Calcium{c3})|
+%var:/*278*/ 'PKC_membrane' |PKC(Calcium{c3} Location{Membrane})|
+%var:/*279*/ 'PKC_endo' |PKC(Calcium{c3} Location{Endo})|
+%var:/*280*/ 'PKC_PICK1' |PICK1(pkc[1]), PKC(pick1[1] Calcium{c3})|
+%var:/*281*/ 'PKC_PICK1_AMPAR' |AMPAR_12(S880{u}[1] Y876{u} pick1[2] grip[.]), PICK1(ampa[2] pkc[3]), PKC(pick1[3] Calcium{c3}[1])|
+%var:/*282*/ 'PKC_AMPAR' |AMPAR_12(S880{u}[1] Y876{u}), PKC(pick1[.] Calcium{c3}[1])|
+%var:/*283*/ 'AMPA_S880_membrane' ((|AMPAR_12(S880{p} Anchor{PSD})| + |AMPAR_12(S880{p} Anchor{X})|) + |AMPAR_12(S880{p} Anchor{EZ})|)
+%var:/*284*/ 'AMPA_Y876_membrane' ((|AMPAR_12(Y876{p} Anchor{PSD})| + |AMPAR_12(Y876{p} Anchor{X})|) + |AMPAR_12(Y876{p} Anchor{EZ})|)
+%var:/*285*/ 'AMPA_PSD' |AMPAR_12(Anchor{PSD})|
+%var:/*286*/ 'AMPA_mPSD' |AMPAR_12(Anchor{PSD} grip[.])|
+%var:/*287*/ 'AMPA_mX' |AMPAR_12(Anchor{X} grip[.])|
+%var:/*288*/ 'AMPA_mEZ' |AMPAR_12(Anchor{EZ} grip[.])|
+%var:/*289*/ 'AMPA_X' |AMPAR_12(Anchor{X})|
+%var:/*290*/ 'AMPA_EZ' |AMPAR_12(Anchor{EZ})|
+%var:/*291*/ 'AMPA_endo' |AMPAR_12(Anchor{endo})|
+%var:/*292*/ 'AMPA_membrane' ((AMPA_PSD + AMPA_X) + AMPA_EZ)
+%var:/*293*/ 'AMPA_mobile' ((AMPA_mPSD + AMPA_mX) + AMPA_mEZ)
+%var:/*294*/ 'K868' |AMPAR_12(K868{u0})|
+%var:/*295*/ 'K868_ub' |AMPAR_12(K868{u1})|
+%var:/*296*/ 'K868_ub2' |AMPAR_12(K868{u2})|
+%var:/*297*/ 'K868_ub3' |AMPAR_12(K868{u3})|
+%var:/*298*/ 'K868_ub4' |AMPAR_12(K868{u4})|
+%var:/*299*/ 'K868_ub5' |AMPAR_12(K868{u5})|
+%var:/*300*/ '12K870_ub' |AMPAR_12(K870{u1})|
+%var:/*301*/ '12K870_ub2' |AMPAR_12(K870{u2})|
+%var:/*302*/ '12K870_ub3' |AMPAR_12(K870{u3})|
+%var:/*303*/ '12K870_ub4' |AMPAR_12(K870{u4})|
+%var:/*304*/ '12K870_ub5' |AMPAR_12(K870{u5})|
+%var:/*305*/ '23K870_ub' |AMPAR_23(K870{u1})|
+%var:/*306*/ '23K870_ub2' |AMPAR_23(K870{u2})|
+%var:/*307*/ '23K870_ub3' |AMPAR_23(K870{u3})|
+%var:/*308*/ '23K870_ub4' |AMPAR_23(K870{u4})|
+%var:/*309*/ '23K870_ub5' |AMPAR_23(K870{u5})|
+%var:/*310*/ '12K882_ub' |AMPAR_12(K882{u1})|
+%var:/*311*/ '12K882_ub2' |AMPAR_12(K882{u2})|
+%var:/*312*/ '12K882_ub3' |AMPAR_12(K882{u3})|
+%var:/*313*/ '12K882_ub4' |AMPAR_12(K882{u4})|
+%var:/*314*/ '12K882_ub5' |AMPAR_12(K882{u5})|
+%var:/*315*/ '23K882_ub' |AMPAR_23(K882{u1})|
+%var:/*316*/ '23K882_ub2' |AMPAR_23(K882{u2})|
+%var:/*317*/ '23K882_ub3' |AMPAR_23(K882{u3})|
+%var:/*318*/ '23K882_ub4' |AMPAR_23(K882{u4})|
+%var:/*319*/ '23K882_ub5' |AMPAR_23(K882{u5})|
+%var:/*320*/ 'AMPAR1' |AMPAR_1()|
+%var:/*321*/ 'AMPAR12' |AMPAR_12()|
+%var:/*322*/ 'AMPAR23' |AMPAR_23()|
+%plot: [T]
+%plot: Basal
+%plot: Small
+%plot: Medium
+%plot: Large
+%plot: B0
+%plot: B1
+%plot: B2
+%plot: B3
+%plot: B4
+%plot: S0
+%plot: S1
+%plot: S2
+%plot: S3
+%plot: S4
+%plot: M0
+%plot: M1
+%plot: M2
+%plot: M3
+%plot: M4
+%plot: L0
+%plot: L1
+%plot: L2
+%plot: L3
+%plot: L4
+%plot: S0_p
+%plot: S1_p
+%plot: S2_p
+%plot: S3_p
+%plot: S4_p
+%plot: M0_p
+%plot: M1_p
+%plot: M2_p
+%plot: M3_p
+%plot: M4_p
+%plot: L0_p
+%plot: L1_p
+%plot: L2_p
+%plot: L3_p
+%plot: L4_p
+%plot: S0_pp
+%plot: S1_pp
+%plot: S2_pp
+%plot: S3_pp
+%plot: S4_pp
+%plot: M0_pp
+%plot: M1_pp
+%plot: M2_pp
+%plot: M3_pp
+%plot: M4_pp
+%plot: L0_pp
+%plot: L1_pp
+%plot: L2_pp
+%plot: L3_pp
+%plot: L4_pp
+%plot: Glu_Trigger
+%plot: Glutamate_level
+%plot: CaGlu
+%plot: S831_P
+%plot: S831_PP
+%plot: S831_u
+%plot: S845_P
+%plot: S845_PP
+%plot: S845_u
+%plot: S818_u
+%plot: S818_p
+%plot: S818_pp
+%plot: I1_P
+%plot: I1_u
+%plot: PKA_a
+%plot: PKA_i
+%plot: Conductance_S845_measure
+%plot: Conductance_S831_measure
+%plot: Slots
+%plot: Synaptic_12
+%plot: Synaptic_23
+%plot: Synaptic_receptors
+%plot: PP2B
+%plot: Calcium_Levels
+%plot: R2C2_total
+%plot: cAMP_levels
+%plot: Active_CaM
+%plot: Phos_CK_subunits
+%plot: Phos_CK_hexamers
+%plot: Free_PP
+%plot: CaM_CaMKII_C4
+%plot: CaMKII_CaM
+%plot: CaM_CaMKII_all
+%plot: GRIP_level
+%plot: GRIP_total
+%plot: PICK1_level
+%plot: actPKC_level
+%plot: PKC_membrane
+%plot: PKC_endo
+%plot: PKC_PICK1
+%plot: PKC_PICK1_AMPAR
+%plot: PKC_AMPAR
+%plot: AMPA_S880_membrane
+%plot: AMPA_Y876_membrane
+%plot: AMPA_PSD
+%plot: AMPA_mPSD
+%plot: AMPA_mX
+%plot: AMPA_mEZ
+%plot: AMPA_X
+%plot: AMPA_EZ
+%plot: AMPA_endo
+%plot: AMPA_membrane
+%plot: AMPA_mobile
+%plot: K868
+%plot: K868_ub
+%plot: K868_ub2
+%plot: K868_ub3
+%plot: K868_ub4
+%plot: K868_ub5
+%plot: '12K870_ub'
+%plot: '12K870_ub2'
+%plot: '12K870_ub3'
+%plot: '12K870_ub4'
+%plot: '12K870_ub5'
+%plot: '23K870_ub'
+%plot: '23K870_ub2'
+%plot: '23K870_ub3'
+%plot: '23K870_ub4'
+%plot: '23K870_ub5'
+%plot: '12K882_ub'
+%plot: '12K882_ub2'
+%plot: '12K882_ub3'
+%plot: '12K882_ub4'
+%plot: '12K882_ub5'
+%plot: '23K882_ub'
+%plot: '23K882_ub2'
+%plot: '23K882_ub3'
+%plot: '23K882_ub4'
+%plot: '23K882_ub5'
+%plot: AMPAR1
+%plot: AMPAR12
+%plot: AMPAR23
+
+AMPAR_12(Open{B/S}[#] Glu{g0}[#]) @ BSk0
+AMPAR_12(Open{S/B}[#] Glu{g0}[#]) @ SBk0
+AMPAR_12(Open{B/S}[#] Glu{g1}[#]) @ BSk1
+AMPAR_12(Open{S/B}[#] Glu{g1}[#]) @ SBk1
+AMPAR_12(Open{B/S}[#] Glu{g2}[#]) @ BSk2
+AMPAR_12(Open{S/B}[#] Glu{g2}[#]) @ SBk2
+AMPAR_12(Open{B/S}[#] Glu{g3}[#]) @ BSk3
+AMPAR_12(Open{S/B}[#] Glu{g3}[#]) @ SBk3
+AMPAR_12(Open{B/S}[#] Glu{g4}[#]) @ BSk4
+AMPAR_12(Open{S/B}[#] Glu{g4}[#]) @ SBk4
+AMPAR_12(S831{p}[#] Open{B/S}[#] Glu{g0}[#]) @ (1.5 * BSk0)
+AMPAR_12(S831{p}[#] Open{S/B}[#] Glu{g0}[#]) @ SBk0
+AMPAR_12(S831{p}[#] Open{B/S}[#] Glu{g1}[#]) @ (1.5 * BSk1)
+AMPAR_12(S831{p}[#] Open{S/B}[#] Glu{g1}[#]) @ SBk1
+AMPAR_12(S831{p}[#] Open{B/S}[#] Glu{g2}[#]) @ (1.5 * BSk2)
+AMPAR_12(S831{p}[#] Open{S/B}[#] Glu{g2}[#]) @ SBk2
+AMPAR_12(S831{p}[#] Open{B/S}[#] Glu{g3}[#]) @ (1.5 * BSk3)
+AMPAR_12(S831{p}[#] Open{S/B}[#] Glu{g3}[#]) @ SBk3
+AMPAR_12(S831{p}[#] Open{B/S}[#] Glu{g4}[#]) @ (1.5 * BSk4)
+AMPAR_12(S831{p}[#] Open{S/B}[#] Glu{g4}[#]) @ SBk4
+AMPAR_12(S831{pp}[#] Open{B/S}[#] Glu{g0}[#]) @ (2 * BSk0)
+AMPAR_12(S831{pp}[#] Open{S/B}[#] Glu{g0}[#]) @ SBk0
+AMPAR_12(S831{pp}[#] Open{B/S}[#] Glu{g1}[#]) @ (2 * BSk1)
+AMPAR_12(S831{pp}[#] Open{S/B}[#] Glu{g1}[#]) @ SBk1
+AMPAR_12(S831{pp}[#] Open{B/S}[#] Glu{g2}[#]) @ (2 * BSk2)
+AMPAR_12(S831{pp}[#] Open{S/B}[#] Glu{g2}[#]) @ SBk2
+AMPAR_12(S831{pp}[#] Open{B/S}[#] Glu{g3}[#]) @ (2 * BSk3)
+AMPAR_12(S831{pp}[#] Open{S/B}[#] Glu{g3}[#]) @ SBk3
+AMPAR_12(S831{pp}[#] Open{B/S}[#] Glu{g4}[#]) @ (2 * BSk4)
+AMPAR_12(S831{pp}[#] Open{S/B}[#] Glu{g4}[#]) @ SBk4
+AMPAR_12(Open{S/M}[#] Glu{g0}[#]) @ SMk0
+AMPAR_12(Open{M/S}[#] Glu{g0}[#]) @ MSk0
+AMPAR_12(Open{S/M}[#] Glu{g1}[#]) @ SMk1
+AMPAR_12(Open{M/S}[#] Glu{g1}[#]) @ MSk1
+AMPAR_12(Open{S/M}[#] Glu{g2}[#]) @ SMk2
+AMPAR_12(Open{M/S}[#] Glu{g2}[#]) @ MSk2
+AMPAR_12(Open{S/M}[#] Glu{g3}[#]) @ SMk3
+AMPAR_12(Open{M/S}[#] Glu{g3}[#]) @ MSk3
+AMPAR_12(Open{S/M}[#] Glu{g4}[#]) @ SMk4
+AMPAR_12(Open{M/S}[#] Glu{g4}[#]) @ MSk4
+AMPAR_12(S831{p}[#] Open{S/M}[#] Glu{g0}[#]) @ (1.5 * SMk0)
+AMPAR_12(S831{p}[#] Open{M/S}[#] Glu{g0}[#]) @ MSk0
+AMPAR_12(S831{p}[#] Open{S/M}[#] Glu{g1}[#]) @ (1.5 * SMk1)
+AMPAR_12(S831{p}[#] Open{M/S}[#] Glu{g1}[#]) @ MSk1
+AMPAR_12(S831{p}[#] Open{S/M}[#] Glu{g2}[#]) @ (1.5 * SMk2)
+AMPAR_12(S831{p}[#] Open{M/S}[#] Glu{g2}[#]) @ MSk2
+AMPAR_12(S831{p}[#] Open{S/M}[#] Glu{g3}[#]) @ (1.5 * SMk3)
+AMPAR_12(S831{p}[#] Open{M/S}[#] Glu{g3}[#]) @ MSk3
+AMPAR_12(S831{p}[#] Open{S/M}[#] Glu{g4}[#]) @ (1.5 * SMk4)
+AMPAR_12(S831{p}[#] Open{M/S}[#] Glu{g4}[#]) @ MSk4
+AMPAR_12(S831{pp}[#] Open{S/M}[#] Glu{g0}[#]) @ (2 * SMk0)
+AMPAR_12(S831{pp}[#] Open{M/S}[#] Glu{g0}[#]) @ MSk0
+AMPAR_12(S831{pp}[#] Open{S/M}[#] Glu{g1}[#]) @ (2 * SMk1)
+AMPAR_12(S831{pp}[#] Open{M/S}[#] Glu{g1}[#]) @ MSk1
+AMPAR_12(S831{pp}[#] Open{S/M}[#] Glu{g2}[#]) @ (2 * SMk2)
+AMPAR_12(S831{pp}[#] Open{M/S}[#] Glu{g2}[#]) @ MSk2
+AMPAR_12(S831{pp}[#] Open{S/M}[#] Glu{g3}[#]) @ (2 * SMk3)
+AMPAR_12(S831{pp}[#] Open{M/S}[#] Glu{g3}[#]) @ MSk3
+AMPAR_12(S831{pp}[#] Open{S/M}[#] Glu{g4}[#]) @ (2 * SMk4)
+AMPAR_12(S831{pp}[#] Open{M/S}[#] Glu{g4}[#]) @ MSk4
+AMPAR_12(Open{M/L}[#] Glu{g0}[#]) @ MLk0
+AMPAR_12(Open{L/M}[#] Glu{g0}[#]) @ LMk0
+AMPAR_12(Open{M/L}[#] Glu{g1}[#]) @ MLk1
+AMPAR_12(Open{L/M}[#] Glu{g1}[#]) @ LMk1
+AMPAR_12(Open{M/L}[#] Glu{g2}[#]) @ MLk2
+AMPAR_12(Open{L/M}[#] Glu{g2}[#]) @ LMk2
+AMPAR_12(Open{M/L}[#] Glu{g3}[#]) @ MLk3
+AMPAR_12(Open{L/M}[#] Glu{g3}[#]) @ LMk3
+AMPAR_12(Open{M/L}[#] Glu{g4}[#]) @ MLk4
+AMPAR_12(Open{L/M}[#] Glu{g4}[#]) @ LMk4
+AMPAR_12(S831{p}[#] Open{M/L}[#] Glu{g0}[#]) @ (1.5 * MLk0)
+AMPAR_12(S831{p}[#] Open{L/M}[#] Glu{g0}[#]) @ LMk0
+AMPAR_12(S831{p}[#] Open{M/L}[#] Glu{g1}[#]) @ (1.5 * MLk1)
+AMPAR_12(S831{p}[#] Open{L/M}[#] Glu{g1}[#]) @ LMk1
+AMPAR_12(S831{p}[#] Open{M/L}[#] Glu{g2}[#]) @ (1.5 * MLk2)
+AMPAR_12(S831{p}[#] Open{L/M}[#] Glu{g2}[#]) @ LMk2
+AMPAR_12(S831{p}[#] Open{M/L}[#] Glu{g3}[#]) @ (1.5 * MLk3)
+AMPAR_12(S831{p}[#] Open{L/M}[#] Glu{g3}[#]) @ LMk3
+AMPAR_12(S831{p}[#] Open{M/L}[#] Glu{g4}[#]) @ (1.5 * MLk4)
+AMPAR_12(S831{p}[#] Open{L/M}[#] Glu{g4}[#]) @ LMk4
+AMPAR_12(S831{pp}[#] Open{M/L}[#] Glu{g0}[#]) @ (2 * MLk0)
+AMPAR_12(S831{pp}[#] Open{L/M}[#] Glu{g0}[#]) @ LMk0
+AMPAR_12(S831{pp}[#] Open{M/L}[#] Glu{g1}[#]) @ (2 * MLk1)
+AMPAR_12(S831{pp}[#] Open{L/M}[#] Glu{g1}[#]) @ LMk1
+AMPAR_12(S831{pp}[#] Open{M/L}[#] Glu{g2}[#]) @ (2 * MLk2)
+AMPAR_12(S831{pp}[#] Open{L/M}[#] Glu{g2}[#]) @ LMk2
+AMPAR_12(S831{pp}[#] Open{M/L}[#] Glu{g3}[#]) @ (2 * MLk3)
+AMPAR_12(S831{pp}[#] Open{L/M}[#] Glu{g3}[#]) @ LMk3
+AMPAR_12(S831{pp}[#] Open{M/L}[#] Glu{g4}[#]) @ (2 * MLk4)
+AMPAR_12(S831{pp}[#] Open{L/M}[#] Glu{g4}[#]) @ LMk4
+AMPAR_12(S831{p}[#] S845{u}[#] S818{u}[#] Open{B}[#] Glu{g0}[#] Anchor{X/PSD}[#] pick1[#] grip[.]) @ diff_x_psd
+AMPAR_12(S831{pp}[#] S845{u}[#] S818{u}[#] Open{B}[#] Glu{g0}[#] Anchor{X/PSD}[#] pick1[#] grip[.]) @ (2 * diff_x_psd)
+AMPAR_12(S831{u}[#] S845{u}[#] S818{p}[#] Open{B}[#] Glu{g0}[#] Anchor{X/PSD}[#] pick1[#] grip[.]) @ diff_x_psd
+AMPAR_12(S831{u}[#] S845{u}[#] S818{pp}[#] Open{B}[#] Glu{g0}[#] Anchor{X/PSD}[#] pick1[#] grip[.]) @ (2 * diff_x_psd)
+AMPAR_12(S831{u}[#] S845{p}[#] S818{u}[#] Open{B}[#] Glu{g0}[#] Anchor{X/PSD}[#] pick1[#] grip[.]) @ diff_x_psd
+AMPAR_12(S831{u}[#] S845{pp}[#] S818{u}[#] Open{B}[#] Glu{g0}[#] Anchor{X/PSD}[#] pick1[#] grip[.]) @ (2 * diff_x_psd)
+AMPAR_12(S831{p}[#] S845{u}[#] S818{p}[#] Open{B}[#] Glu{g0}[#] Anchor{X/PSD}[#] pick1[#] grip[.]) @ (2 * diff_x_psd)
+AMPAR_12(S831{pp}[#] S845{u}[#] S818{p}[#] Open{B}[#] Glu{g0}[#] Anchor{X/PSD}[#] pick1[#] grip[.]) @ (3 * diff_x_psd)
+AMPAR_12(S831{p}[#] S845{u}[#] S818{pp}[#] Open{B}[#] Glu{g0}[#] Anchor{X/PSD}[#] pick1[#] grip[.]) @ (3 * diff_x_psd)
+AMPAR_12(S831{pp}[#] S845{u}[#] S818{pp}[#] Open{B}[#] Glu{g0}[#] Anchor{X/PSD}[#] pick1[#] grip[.]) @ (4 * diff_x_psd)
+AMPAR_12(S831{u}[#] S845{p}[#] S818{u}[#] Open{B}[#] Glu{g0}[#] Anchor{X/PSD}[#] pick1[#] grip[.]) @ diff_x_psd
+AMPAR_12(S831{p}[#] S845{p}[#] S818{u}[#] Open{B}[#] Glu{g0}[#] Anchor{X/PSD}[#] pick1[#] grip[.]) @ (2 * diff_x_psd)
+AMPAR_12(S831{pp}[#] S845{p}[#] S818{u}[#] Open{B}[#] Glu{g0}[#] Anchor{X/PSD}[#] pick1[#] grip[.]) @ (3 * diff_x_psd)
+AMPAR_12(S831{u}[#] S845{pp}[#] S818{u}[#] Open{B}[#] Glu{g0}[#] Anchor{X/PSD}[#] pick1[#] grip[.]) @ (2 * diff_x_psd)
+AMPAR_12(S831{p}[#] S845{pp}[#] S818{u}[#] Open{B}[#] Glu{g0}[#] Anchor{X/PSD}[#] pick1[#] grip[.]) @ (3 * diff_x_psd)
+AMPAR_12(S831{pp}[#] S845{pp}[#] S818{u}[#] Open{B}[#] Glu{g0}[#] Anchor{X/PSD}[#] pick1[#] grip[.]) @ (4 * diff_x_psd)
+AMPAR_12(S831{u}[#] S845{p}[#] S818{p}[#] Open{B}[#] Glu{g0}[#] Anchor{X/PSD}[#] pick1[#] grip[.]) @ (2 * diff_x_psd)
+AMPAR_12(S831{u}[#] S845{pp}[#] S818{pp}[#] Open{B}[#] Glu{g0}[#] Anchor{X/PSD}[#] pick1[#] grip[.]) @ (4 * diff_x_psd)
+AMPAR_12(S831{p}[#] S845{p}[#] S818{p}[#] Open{B}[#] Glu{g0}[#] Anchor{X/PSD}[#] pick1[#] grip[.]) @ (3 * diff_x_psd)
+AMPAR_12(S831{p}[#] S845{pp}[#] S818{pp}[#] Open{B}[#] Glu{g0}[#] Anchor{X/PSD}[#] pick1[#] grip[.]) @ (3 * diff_x_psd)
+AMPAR_12(S831{pp}[#] S845{p}[#] S818{p}[#] Open{B}[#] Glu{g0}[#] Anchor{X/PSD}[#] pick1[#] grip[.]) @ (4 * diff_x_psd)
+AMPAR_12(S831{pp}[#] S845{pp}[#] S818{pp}[#] Open{B}[#] Glu{g0}[#] Anchor{X/PSD}[#] pick1[#] grip[.]) @ (5 * diff_x_psd)
+AMPAR_23(Open{B}[#] Glu{g0}[#] Anchor{X/PSD}[#] pick1[#] grip[.]) @ diff_x_psd
+AMPAR_12(Open{B}[#] Glu{g0/g1}[#] Anchor{PSD}[#]), Glutamate()- @ (4 * Bkon)
+AMPAR_12(Open{B}[#] Glu{g1/g0}[#] Anchor{PSD}[#]), Glutamate()+ @ Bkoff
+AMPAR_12(Open{B}[#] Glu{g1/g2}[#] Anchor{PSD}[#]), Glutamate()- @ (3 * Bkon)
+AMPAR_12(Open{B}[#] Glu{g2/g1}[#] Anchor{PSD}[#]), Glutamate()+ @ (2 * Bkoff)
+AMPAR_12(Open{B}[#] Glu{g2/g3}[#] Anchor{PSD}[#]), Glutamate()- @ (2 * Bkon)
+AMPAR_12(Open{B}[#] Glu{g3/g2}[#] Anchor{PSD}[#]), Glutamate()+ @ (3 * Bkoff)
+AMPAR_12(Open{B}[#] Glu{g3/g4}[#] Anchor{PSD}[#]), Glutamate()- @ Bkon
+AMPAR_12(Open{B}[#] Glu{g4/g3}[#] Anchor{PSD}[#]), Glutamate()+ @ (4 * Bkoff)
+AMPAR_12(Open{S}[#] Glu{g0/g1}[#] Anchor{PSD}[#]), Glutamate()- @ (4 * Skon)
+AMPAR_12(Open{S}[#] Glu{g1/g0}[#] Anchor{PSD}[#]), Glutamate()+ @ Skoff
+AMPAR_12(Open{S}[#] Glu{g1/g2}[#] Anchor{PSD}[#]), Glutamate()- @ (3 * Skon)
+AMPAR_12(Open{S}[#] Glu{g2/g1}[#] Anchor{PSD}[#]), Glutamate()+ @ (2 * Skoff)
+AMPAR_12(Open{S}[#] Glu{g2/g3}[#] Anchor{PSD}[#]), Glutamate()- @ (2 * Skon)
+AMPAR_12(Open{S}[#] Glu{g3/g2}[#] Anchor{PSD}[#]), Glutamate()+ @ (3 * Skoff)
+AMPAR_12(Open{S}[#] Glu{g3/g4}[#] Anchor{PSD}[#]), Glutamate()- @ Skon
+AMPAR_12(Open{S}[#] Glu{g4/g3}[#] Anchor{PSD}[#]), Glutamate()+ @ (4 * Skoff)
+AMPAR_12(Open{M}[#] Glu{g0/g1}[#] Anchor{PSD}[#]), Glutamate()- @ (4 * Mkon)
+AMPAR_12(Open{M}[#] Glu{g1/g0}[#] Anchor{PSD}[#]), Glutamate()+ @ Mkoff
+AMPAR_12(Open{M}[#] Glu{g1/g2}[#] Anchor{PSD}[#]), Glutamate()- @ (3 * Mkon)
+AMPAR_12(Open{M}[#] Glu{g2/g1}[#] Anchor{PSD}[#]), Glutamate()+ @ (2 * Mkoff)
+AMPAR_12(Open{M}[#] Glu{g2/g3}[#] Anchor{PSD}[#]), Glutamate()- @ (2 * Mkon)
+AMPAR_12(Open{M}[#] Glu{g3/g2}[#] Anchor{PSD}[#]), Glutamate()+ @ (3 * Mkoff)
+AMPAR_12(Open{M}[#] Glu{g3/g4}[#] Anchor{PSD}[#]), Glutamate()- @ Mkon
+AMPAR_12(Open{M}[#] Glu{g4/g3}[#] Anchor{PSD}[#]), Glutamate()+ @ (4 * Mkoff)
+AMPAR_12(Open{L}[#] Glu{g0/g1}[#] Anchor{PSD}[#]), Glutamate()- @ (4 * Lkon)
+AMPAR_12(Open{L}[#] Glu{g1/g0}[#] Anchor{PSD}[#]), Glutamate()+ @ Lkoff
+AMPAR_12(Open{L}[#] Glu{g1/g2}[#] Anchor{PSD}[#]), Glutamate()- @ (3 * Lkon)
+AMPAR_12(Open{L}[#] Glu{g2/g1}[#] Anchor{PSD}[#]), Glutamate()+ @ (2 * Lkoff)
+AMPAR_12(Open{L}[#] Glu{g2/g3}[#] Anchor{PSD}[#]), Glutamate()- @ (2 * Lkon)
+AMPAR_12(Open{L}[#] Glu{g3/g2}[#] Anchor{PSD}[#]), Glutamate()+ @ (3 * Lkoff)
+AMPAR_12(Open{L}[#] Glu{g3/g4}[#] Anchor{PSD}[#]), Glutamate()- @ Lkon
+AMPAR_12(Open{L}[#] Glu{g4/g3}[#] Anchor{PSD}[#]), Glutamate()+ @ (4 * Lkoff)
+AMPAR_12(S845{p}[./1]), PP1(b[./1]) @ pp1_s845_k1
+AMPAR_12(S845{p}[1/.]), PP1(b[1/.]) @ pp1_s845_k2
+AMPAR_12(S845{p/u}[1/.]), PP1(b[1/.]) @ pp1_s845_k3
+AMPAR_12(S845{pp}[./1]), PP1(b[./1]) @ pp1_s845_k1
+AMPAR_12(S845{pp}[1/.]), PP1(b[1/.]) @ pp1_s845_k2
+AMPAR_12(S845{pp/p}[1/.]), PP1(b[1/.]) @ pp1_s845_k3
+AMPAR_12(S831{p}[./1]), PP1(b[./1]) @ pp1_s831_k1
+AMPAR_12(S831{p}[1/.]), PP1(b[1/.]) @ pp1_s831_k2
+AMPAR_12(S831{p/u}[1/.]), PP1(b[1/.]) @ pp1_s831_k3
+AMPAR_12(S831{pp}[./1]), PP1(b[./1]) @ pp1_s831_k1
+AMPAR_12(S831{pp}[1/.]), PP1(b[1/.]) @ pp1_s831_k2
+AMPAR_12(S831{pp/p}[1/.]), PP1(b[1/.]) @ pp1_s831_k3
+AMPAR_12(S845{u}[./1]), PKA(b[./1] Active{a}[#]) @ pka_k1
+AMPAR_12(S845{u}[1/.]), PKA(b[1/.] Active{a}[#]) @ pka_k2
+AMPAR_12(S845{u/p}[1/.]), PKA(b[1/.] Active{a}[#]) @ pka_k3
+AMPAR_12(S845{p}[./1]), PKA(b[./1] Active{a}[#]) @ pka_k1
+AMPAR_12(S845{p}[1/.]), PKA(b[1/.] Active{a}[#]) @ pka_k2
+AMPAR_12(S845{p/pp}[1/.]), PKA(b[1/.] Active{a}[#]) @ pka_k3
+AMPAR_12(S831{u}[./1]), CK(T286{p}[./1]) @ camkii_k1
+AMPAR_12(S831{u}[1/.]), CK(T286{p}[1/.]) @ camkii_k2
+AMPAR_12(S831{u/p}[1/.]), CK(T286{p}[1/.]) @ camkii_k3
+AMPAR_12(S831{p}[./1]), CK(T286{p}[./1]) @ camkii_k1
+AMPAR_12(S831{p}[1/.]), CK(T286{p}[1/.]) @ camkii_k2
+AMPAR_12(S831{p/pp}[1/.]), CK(T286{p}[1/.]) @ camkii_k3
+AMPAR_12(S845{p}[./2]), CaM(calcium{c4}[1]), CaNAB(b[./2] calcium{c4}[1]) @ pp2b_k1
+AMPAR_12(S845{p}[2/.]), CaM(calcium{c4}[1]), CaNAB(b[2/.] calcium{c4}[1]) @ pp2b_k2
+AMPAR_12(S845{p/u}[2/.]), CaM(calcium{c4}[1]), CaNAB(b[2/.] calcium{c4}[1]) @ pp2b_k3
+AMPAR_12(S845{pp}[./2]), CaM(calcium{c4}[1]), CaNAB(b[./2] calcium{c4}[1]) @ pp2b_k1
+AMPAR_12(S845{pp}[2/.]), CaM(calcium{c4}[1]), CaNAB(b[2/.] calcium{c4}[1]) @ pp2b_k2
+AMPAR_12(S845{pp/p}[2/.]), CaM(calcium{c4}[1]), CaNAB(b[2/.] calcium{c4}[1]) @ pp2b_k3
+AMPAR_12(S818{u}[./1]), PKC(pick1[.] Calcium{c3}[./1]) @ pkc_s818
+AMPAR_12(S818{u}[1/.]), PKC(pick1[.] Calcium{c3}[1/.]) @ pkc_k2
+AMPAR_12(S818{u/p}[1/.]), PKC(pick1[.] Calcium{c3}[1/.]) @ pkc_k3
+AMPAR_12(S818{p}[./1]), PKC(pick1[.] Calcium{c3}[./1]) @ pkc_k1
+AMPAR_12(S818{p}[1/.]), PKC(pick1[.] Calcium{c3}[1/.]) @ pkc_k2
+AMPAR_12(S818{p/pp}[1/.]), PKC(pick1[.] Calcium{c3}[1/.]) @ pkc_k3
+AMPAR_12(S818{p}[./1]), PP2A(b[./1]) @ s880_pp2a_k1
+AMPAR_12(S818{p}[1/.]), PP2A(b[1/.]) @ s880_pp2a_k2
+AMPAR_12(S818{p/u}[1/.]), PP2A(b[1/.]) @ s880_pp2a_k3
+AMPAR_12(S818{pp}[./1]), PP2A(b[./1]) @ s880_pp2a_k1
+AMPAR_12(S818{pp}[1/.]), PP2A(b[1/.]) @ s880_pp2a_k2
+AMPAR_12(S818{pp/p}[1/.]), PP2A(b[1/.]) @ s880_pp2a_k3
+PP1(b[1/.]), I1(Phos{u}[1/.]) @ 0.1
+PP1(b[./1]), I1(Phos{p}[./1]) @ (449980000 / Theta)
+PP1(b[1/.]), I1(Phos{p}[1/.]) @ 0.1
+I1(Phos{p}[./2]), PP2A(b[./2]) @ PP2A_I1_k1
+I1(Phos{p}[2/.]), PP2A(b[2/.]) @ PP2A_I1_k2
+I1(Phos{p/u}[2/.]), PP2A(b[2/.]) @ PP2A_I1_k3
+PP1(b[1]), I1(Phos{p}[1] b[./3]), PP2A(b[./3]) @ PP2A_PP1_I1_k1
+PP1(b[1]), I1(Phos{p}[1] b[3/.]), PP2A(b[3/.]) @ PP2A_PP1_I1_k2
+PP1(b[1]), I1(Phos{p/u}[1] b[3/.]), PP2A(b[3/.]) @ PP2A_PP1_I1_k3
+I1(Phos{u}[./1]), PKA(Active{a}[./1]) @ PKA_I1_k1
+I1(Phos{u}[1/.]), PKA(Active{a}[1/.]) @ PKA_I1_k2
+I1(Phos{u/p}[1/.]), PKA(Active{a}[1/.]) @ PKA_I1_k3
+I1(Phos{p}[./4]), CaM(calcium{c4}[1]), CaNAB(b[./4] calcium{c4}[1]) @ PP2B_I1_k1
+I1(Phos{p}[4/.]), CaM(calcium{c4}[1]), CaNAB(b[4/.] calcium{c4}[1]) @ PP2B_I1_k2
+I1(Phos{p/u}[4/.]), CaM(calcium{c4}[1]), CaNAB(b[4/.] calcium{c4}[1]) @ PP2B_I1_k3
+PP1(b[1]), I1(Phos{p}[1] b[./5]), CaM(calcium{c4}[2]), CaNAB(b[./5] calcium{c4}[2]) @ PP2B_PP1_I1_k1
+PP1(b[1]), I1(Phos{p}[1] b[5/.]), CaM(calcium{c4}[2]), CaNAB(b[5/.] calcium{c4}[2]) @ PP2B_PP1_I1_k2
+PP1(b[1]), I1(Phos{p/u}[1] b[5/.]), CaM(calcium{c4}[2]), CaNAB(b[5/.] calcium{c4}[2]) @ PP2B_PP1_I1_k3
+Random()+ @ Random_In
+Random()- @ Random_Out
+R2C2(cAMP{c0/c1}[#] C{c2}[#]), cAMP()- @ x
+R2C2(cAMP{c1/c0}[#] C{c2}[#]), cAMP()+ @ 33
+R2C2(cAMP{c1/c2}[#] C{c2}[#]), cAMP()- @ x
+R2C2(cAMP{c2/c1}[#] C{c2}[#]), cAMP()+ @ 33
+R2C2(cAMP{c2/c3}[#] C{c2}[#]), cAMP()- @ y
+R2C2(cAMP{c3/c2}[#] C{c2}[#]), cAMP()+ @ 110
+R2C2(cAMP{c3/c4}[#] C{c2}[#]), cAMP()- @ y
+R2C2(cAMP{c4/c3}[#] C{c2}[#]), cAMP()+ @ 32.5
+R2C2(cAMP{c4}[#] C{c2/c1}[#]), PKA(b[.] Active{a}[.])+ @ 60
+R2C2(cAMP{c4}[#] C{c1/c2}[#]), PKA(b[#] Active{a}[#])- @ (18000000 / Theta)
+R2C2(cAMP{c4}[#] C{c1/c0}[#]), PKA(b[.] Active{a}[.])+ @ 60
+R2C2(cAMP{c4}[#] C{c0/c1}[#]), PKA(b[#] Active{a}[#])- @ (18000000 / Theta)
+PKA(b[./1] Active{a/i}[#]), PKA_Inhibitor(b[./1]) @ (60000000 / Theta)
+PKA(b[1/.] Active{i/a}[#]), PKA_Inhibitor(b[1/.]) @ 1
+Ca(b[#])-, CaM(calcium{c0/c1}[#]) @ (720000000 / Theta)
+CaM(calcium{c1/c0}[#]), Ca(b[.])+ @ 72
+Ca(b[#])-, CaM(calcium{c1/c2}[#]) @ (1800000000 / Theta)
+CaM(calcium{c2/c1}[#]), Ca(b[.])+ @ 36
+Ca(b[#])-, CaM(calcium{c2/c3}[#]) @ (36000000 / Theta)
+CaM(calcium{c3/c2}[#]), Ca(b[.])+ @ 10
+Ca(b[#])-, CaM(calcium{c3/c4}[#]) @ (4650000 / Theta)
+CaM(calcium{c4/c3}[#]), Ca(b[.])+ @ 10
+Ca(b[#])-, CaM(ck[_] calcium{c0/c1}[#]) @ (720000000 / Theta)
+CaM(ck[_] calcium{c1/c0}[#]), Ca(b[.])+ @ 72
+Ca(b[#])-, CaM(ck[_] calcium{c1/c2}[#]) @ (1800000000 / Theta)
+CaM(ck[_] calcium{c2/c1}[#]), Ca(b[.])+ @ 36
+Ca(b[#])-, CaM(ck[_] calcium{c2/c3}[#]) @ (36000000 / Theta)
+CaM(ck[_] calcium{c3/c2}[#]), Ca(b[.])+ @ 1
+Ca(b[#])-, CaM(ck[_] calcium{c3/c4}[#]) @ (4650000 / Theta)
+CaM(ck[_] calcium{c4/c3}[#]), Ca(b[.])+ @ 0.5
+Ca(b[#])-, CaNAB(calcium{c0/c1}[#]) @ (10008000000 / Theta)
+CaNAB(calcium{c1/c0}[#]), Ca(b[.])+ @ 1
+Ca(b[#])-, CaNAB(calcium{c1/c2}[#]) @ (10008000000 / Theta)
+CaNAB(calcium{c2/c1}[#]), Ca(b[.])+ @ 1
+Ca(b[#])-, CaNAB(calcium{c2/c3}[#]) @ (3600100 / Theta)
+CaNAB(calcium{c3/c2}[#]), Ca(b[.])+ @ 1
+Ca(b[#])-, CaNAB(calcium{c3/c4}[#]) @ (3600100 / Theta)
+CaNAB(calcium{c4/c3}[#]), Ca(b[.])+ @ 1
+CaM(calcium{c4}[./1]), CaNAB(calcium{c4}[./1]) @ (599994000 / Theta)
+CaM(calcium{c4}[1/.]), CaNAB(calcium{c4}[1/.]) @ 1
+cAMP()- @ cAMP_breakdown
+cAMP()+ @ cAMP_synth
+Ca(b[.])+ @ Ca_synth
+Ca(b[#])- @ Ca_breakdown
+CaM(ck[./1] calcium{c4}[#]), CK(cam[./1]) @ CaM_binding
+CaM(ck[1/.] calcium{c4}[#]), CK(cam[1/.]) @ CaM_unbinding
+CaM(ck[1/.]), CK(cam[1/.]) @ CaM_unbinding
+CaM(ck[1] calcium{c4}[#]), CK(b[2] T286{p}[#]), CK(a[2] cam[1] T286{u/p}[#]) @ 30
+CaM(ck[1] calcium{c4}[#]), CaM(ck[2] calcium{c4}[#]), CK(b[3] cam[1] T286{u}[#]), CK(a[3] cam[2] T286{u/p}[#]) @ 30
+CaM(ck[1]), CK(a[2] T286{p}[#]), CK(b[2] cam[1] T286{u/p}[#]) @ 30
+CaM(ck[1]), CaM(ck[2]), CK(a[3] cam[1] T286{u}[#]), CK(b[3] cam[2] T286{u/p}[#]) @ 30
+CK(cam[.] T286{p}[./1]), PP1(b[./1]) @ pp1_binding
+CK(cam[.] T286{p}[1/.]), PP1(b[1/.]) @ pp1_unbinding
+CK(cam[.] T286{p/u}[1/.]), PP1(b[1/.]) @ ck2_dephos
+AMPAR_12(S880{u}[#] Anchor{PSD}[#] pick1[.] grip[./1] nsf[.]), GRIP(ampa[./1]) @ ampar_grip_on
+AMPAR_12(S880{u}[#] Anchor{PSD}[#] pick1[.] grip[1/.] nsf[.]), GRIP(ampa[1/.]) @ ampar_grip_off
+AMPAR_12(S880{u}[#] Anchor{X}[#] pick1[.] grip[./1] nsf[.]), GRIP(ampa[./1]) @ ampar_grip_on
+AMPAR_12(S880{u}[#] Anchor{X}[#] pick1[.] grip[1/.] nsf[.]), GRIP(ampa[1/.]) @ ampar_grip_off
+AMPAR_23(S880{u}[#] pick1[.] grip[./1] nsf[.]), GRIP(ampa[./1]) @ ampar_grip_on
+AMPAR_23(S880{u}[#] pick1[.] grip[1/.] nsf[.]), GRIP(ampa[1/.]) @ ampar_grip_off
+AMPAR_12(S880{p}[#] Anchor{PSD}[#] pick1[.] grip[./1] nsf[.]), GRIP(ampa[./1]) @ ampar_grip_on
+AMPAR_12(S880{p}[#] Anchor{PSD}[#] pick1[.] grip[1/.] nsf[.]), GRIP(ampa[1/.]) @ ampar_grip_offPS
+AMPAR_12(S880{p}[#] Anchor{X}[#] pick1[.] grip[./1] nsf[.]), GRIP(ampa[./1]) @ ampar_grip_on
+AMPAR_12(S880{p}[#] Anchor{X}[#] pick1[.] grip[1/.] nsf[.]), GRIP(ampa[1/.]) @ ampar_grip_offPS
+AMPAR_23(S880{p}[#] pick1[.] grip[./1] nsf[.]), GRIP(ampa[./1]) @ ampar_grip_on
+AMPAR_23(S880{p}[#] pick1[.] grip[1/.] nsf[.]), GRIP(ampa[1/.]) @ ampar_grip_offPS
+AMPAR_12(pick1[./1] grip[.] nsf[.]), PICK1(ampa[./1]) @ ampar_pick_on
+AMPAR_12(pick1[1/.] grip[.] nsf[.]), PICK1(ampa[1/.]) @ ampar_pick_off
+AMPAR_23(pick1[./1] grip[.] nsf[.]), PICK1(ampa[./1]) @ ampar_pick_on
+AMPAR_23(pick1[1/.] grip[.] nsf[.]), PICK1(ampa[1/.]) @ ampar_pick_off
+AMPAR_12(pick1[./2] grip[.] nsf[.]), PICK1(ampa[./2] pkc[1]), PKC(pick1[1] Calcium{c3}[#]) @ ampar_pick_onstar
+AMPAR_12(pick1[2/.] grip[.] nsf[.]), PICK1(ampa[2/.] pkc[1]), PKC(pick1[1] Calcium{c3}[#]) @ ampar_pick_off
+AMPAR_23(pick1[./2] grip[.] nsf[.]), PICK1(ampa[./2] pkc[1]), PKC(pick1[1] Calcium{c3}[#]) @ ampar_pick_onstar
+AMPAR_23(pick1[2/.] grip[.] nsf[.]), PICK1(ampa[2/.] pkc[1]), PKC(pick1[1] Calcium{c3}[#]) @ ampar_pick_off
+AMPAR_12(pick1[./2] grip[1] nsf[.]), GRIP(ampa[1]), PICK1(ampa[./2]) @ grip_pick_on
+AMPAR_12(pick1[2/.] grip[1] nsf[.]), GRIP(ampa[1]), PICK1(ampa[2/.]) @ grip_pick_off
+AMPAR_23(pick1[./2] grip[1] nsf[.]), GRIP(ampa[1]), PICK1(ampa[./2]) @ grip_pick_on
+AMPAR_23(pick1[2/.] grip[1] nsf[.]), GRIP(ampa[1]), PICK1(ampa[2/.]) @ grip_pick_off
+AMPAR_12(pick1[2/.] grip[1/.] nsf[.]), GRIP(ampa[1/.]), PICK1(ampa[2/.]) @ ampar_grip_off
+AMPAR_23(pick1[2/.] grip[1/.] nsf[.]), GRIP(ampa[1/.]), PICK1(ampa[2/.]) @ ampar_grip_off
+AMPAR_12(Anchor{X}[#] nsf[1/.]), NSF(ampa[1/.]) @ ansf_off
+AMPAR_23(Anchor{X}[#] nsf[1/.]), NSF(ampa[1/.]) @ ansf_off
+AMPAR_12(Anchor{PSD}[#] nsf[1/.]), NSF(ampa[1/.]) @ ansf_off
+AMPAR_23(Anchor{PSD}[#] nsf[1/.]), NSF(ampa[1/.]) @ ansf_off
+AMPAR_12(S831{u}[#] S845{u}[#] S818{u}[#] Glu{g0}[#] Anchor{PSD/X}[#] grip[.] nsf[.]) @ diff_psd_x
+AMPAR_23(Anchor{PSD/X}[#] grip[.] nsf[.]) @ diff_psd_x
+PKC(Calcium{c0}[#] Location{Endo/Membrane}[#]) @ pkc_to_membrane
+PKC(Calcium{c0}[#] Location{Membrane/Endo}[#]) @ pkc_to_endo
+PKC(Calcium{c1}[#] Location{Endo/Membrane}[#]) @ pkc_to_membrane
+PKC(Calcium{c1}[#] Location{Membrane/Endo}[#]) @ pkc_to_endo_ca
+PKC(Calcium{c2}[#] Location{Endo/Membrane}[#]) @ pkc_to_membrane
+PKC(Calcium{c2}[#] Location{Membrane/Endo}[#]) @ pkc_to_endo_2ca
+PKC(Calcium{c3}[#] Location{Endo/Membrane}[#]) @ pkc_to_membrane
+PKC(Calcium{c3}[#] Location{Membrane/Endo}[#]) @ pkc_to_endo_3ca
+PKC(Calcium{c0/c1}[#] Location{Endo}[#]), Ca(b[#])- @ pkc_1ca
+PKC(Calcium{c1/c0}[#] Location{Endo}[#]), Ca(b[.])+ @ pkc_ca_off
+PKC(Calcium{c1/c2}[#] Location{Endo}[#]), Ca(b[#])- @ pkc_23ca
+PKC(Calcium{c2/c1}[#] Location{Endo}[#]), Ca(b[.])+ @ pkc_ca_off
+PKC(Calcium{c2/c3}[#] Location{Endo}[#]), Ca(b[#])- @ pkc_23ca
+PKC(Calcium{c3/c2}[#] Location{Endo}[#]), Ca(b[.])+ @ pkc_ca_off
+PKC(Calcium{c0/c1}[#] Location{Membrane}[#]), Ca(b[#])- @ pkc_1ca
+PKC(Calcium{c1/c0}[#] Location{Membrane}[#]), Ca(b[.])+ @ pkc_ca_off_3
+PKC(Calcium{c1/c2}[#] Location{Membrane}[#]), Ca(b[#])- @ pkc_23ca
+PKC(Calcium{c2/c1}[#] Location{Membrane}[#]), Ca(b[.])+ @ pkc_ca_off_2
+PKC(Calcium{c2/c3}[#] Location{Membrane}[#]), Ca(b[#])- @ pkc_23ca
+PKC(Calcium{c3/c2}[#] Location{Membrane}[#]), Ca(b[.])+ @ pkc_ca_off_2
+PKC(pick1[./1] Calcium{c3}[#]), PICK1(pkc[./1]) @ pick_pkc_on
+PKC(pick1[1/.] Calcium{c3}[#]), PICK1(pkc[1/.]) @ pick_pkc_off
+AMPAR_12(S880{u}[./3] Y876{u}[#] Anchor{PSD}[#] pick1[2] grip[_] nsf[.]), PICK1(ampa[2] pkc[1]), PKC(pick1[1] Calcium{c3}[./3] Location{Membrane}[#]) @ pkc_k1
+AMPAR_12(S880{u}[3/.] Y876{u}[#] Anchor{PSD}[#] pick1[2] grip[_] nsf[.]), PICK1(ampa[2] pkc[1]), PKC(pick1[1] Calcium{c3}[3/.] Location{Membrane}[#]) @ pkc_k2
+AMPAR_12(S880{u/p}[3/.] Y876{u}[#] Anchor{PSD}[#] pick1[2] grip[_] nsf[.]), PICK1(ampa[2] pkc[1]), PKC(pick1[1] Calcium{c3}[3/.] Location{Membrane}[#]) @ pkc_k3
+AMPAR_12(S880{u}[./1] Y876{u}[#] Anchor{PSD}[#]), PKC(pick1[.] Calcium{c3}[./1] Location{Membrane}[#]) @ pkc_k1
+AMPAR_12(S880{u}[1/.] Y876{u}[#] Anchor{PSD}[#]), PKC(pick1[.] Calcium{c3}[1/.] Location{Membrane}[#]) @ pkc_k2
+AMPAR_12(S880{u/p}[1/.] Y876{u}[#] Anchor{PSD}[#]), PKC(pick1[.] Calcium{c3}[1/.] Location{Membrane}[#]) @ pkc_k3
+AMPAR_23(S880{u}[./3] Y876{u}[#] Anchor{PSD}[#] pick1[2] grip[_] nsf[.]), PICK1(ampa[2] pkc[1]), PKC(pick1[1] Calcium{c3}[./3] Location{Membrane}[#]) @ pkc_k1
+AMPAR_23(S880{u}[3/.] Y876{u}[#] Anchor{PSD}[#] pick1[2] grip[_] nsf[.]), PICK1(ampa[2] pkc[1]), PKC(pick1[1] Calcium{c3}[3/.] Location{Membrane}[#]) @ pkc_k2
+AMPAR_23(S880{u/p}[3/.] Y876{u}[#] Anchor{PSD}[#] pick1[2] grip[_] nsf[.]), PICK1(ampa[2] pkc[1]), PKC(pick1[1] Calcium{c3}[3/.] Location{Membrane}[#]) @ pkc_k3
+AMPAR_23(S880{u}[./1] Y876{u}[#] Anchor{PSD}[#]), PKC(Calcium{c3}[./1] Location{Membrane}[#]) @ pkc_k1
+AMPAR_23(S880{u}[1/.] Y876{u}[#] Anchor{PSD}[#]), PKC(Calcium{c3}[1/.] Location{Membrane}[#]) @ pkc_k2
+AMPAR_23(S880{u/p}[1/.] Y876{u}[#] Anchor{PSD}[#]), PKC(Calcium{c3}[1/.] Location{Membrane}[#]) @ pkc_k3
+AMPAR_12(S880{u}[./3] Y876{u}[#] Anchor{X}[#] pick1[2] grip[_] nsf[.]), PICK1(ampa[2] pkc[1]), PKC(pick1[1] Calcium{c3}[./3] Location{Membrane}[#]) @ pkc_k1
+AMPAR_12(S880{u}[3/.] Y876{u}[#] Anchor{X}[#] pick1[2] grip[_] nsf[.]), PICK1(ampa[2] pkc[1]), PKC(pick1[1] Calcium{c3}[3/.] Location{Membrane}[#]) @ pkc_k2
+AMPAR_12(S880{u/p}[3/.] Y876{u}[#] Anchor{X}[#] pick1[2] grip[_] nsf[.]), PICK1(ampa[2] pkc[1]), PKC(pick1[1] Calcium{c3}[3/.] Location{Membrane}[#]) @ pkc_k3
+AMPAR_12(S880{u}[./1] Y876{u}[#] Anchor{X}[#]), PKC(pick1[.] Calcium{c3}[./1] Location{Membrane}[#]) @ pkc_k1
+AMPAR_12(S880{u}[1/.] Y876{u}[#] Anchor{X}[#]), PKC(pick1[.] Calcium{c3}[1/.] Location{Membrane}[#]) @ pkc_k2
+AMPAR_12(S880{u/p}[1/.] Y876{u}[#] Anchor{X}[#]), PKC(pick1[.] Calcium{c3}[1/.] Location{Membrane}[#]) @ pkc_k3
+AMPAR_23(S880{u}[./3] Y876{u}[#] Anchor{X}[#] pick1[2] grip[_] nsf[.]), PICK1(ampa[2] pkc[1]), PKC(pick1[1] Calcium{c3}[./3] Location{Membrane}[#]) @ pkc_k1
+AMPAR_23(S880{u}[3/.] Y876{u}[#] Anchor{X}[#] pick1[2] grip[_] nsf[.]), PICK1(ampa[2] pkc[1]), PKC(pick1[1] Calcium{c3}[3/.] Location{Membrane}[#]) @ pkc_k2
+AMPAR_23(S880{u/p}[3/.] Y876{u}[#] Anchor{X}[#] pick1[2] grip[_] nsf[.]), PICK1(ampa[2] pkc[1]), PKC(pick1[1] Calcium{c3}[3/.] Location{Membrane}[#]) @ pkc_k3
+AMPAR_23(S880{u}[./1] Y876{u}[#] Anchor{X}[#]), PKC(Calcium{c3}[./1] Location{Membrane}[#]) @ pkc_k1
+AMPAR_23(S880{u}[1/.] Y876{u}[#] Anchor{X}[#]), PKC(Calcium{c3}[1/.] Location{Membrane}[#]) @ pkc_k2
+AMPAR_23(S880{u/p}[1/.] Y876{u}[#] Anchor{X}[#]), PKC(Calcium{c3}[1/.] Location{Membrane}[#]) @ pkc_k3
+AMPAR_12(S880{p}[./1]), PP2A(b[./1]) @ s880_pp2a_k1
+AMPAR_12(S880{p}[1/.]), PP2A(b[1/.]) @ s880_pp2a_k2
+AMPAR_12(S880{p/u}[1/.]), PP2A(b[1/.]) @ s880_pp2a_k3
+AMPAR_23(S880{p}[./1]), PP2A(b[./1]) @ s880_pp2a_k1
+AMPAR_23(S880{p}[1/.]), PP2A(b[1/.]) @ s880_pp2a_k2
+AMPAR_23(S880{p/u}[1/.]), PP2A(b[1/.]) @ s880_pp2a_k3
+AMPAR_12(S880{u}[#] Y876{u}[./1]), SFK(b[./1]) @ sfk_k1
+AMPAR_12(S880{u}[#] Y876{u}[1/.]), SFK(b[1/.]) @ sfk_k2
+AMPAR_12(S880{u}[#] Y876{u/p}[1/.]), SFK(b[1/.]) @ sfk_k3
+AMPAR_23(Y876{u}[./1]), SFK(b[./1]) @ sfk_k1
+AMPAR_23(Y876{u}[1/.]), SFK(b[1/.]) @ sfk_k2
+AMPAR_23(Y876{u/p}[1/.]), SFK(b[1/.]) @ sfk_k3
+AMPAR_12(Y876{p}[./1]), PTPMEG(b[./1]) @ ptpmeg_k1
+AMPAR_12(Y876{p}[1/.]), PTPMEG(b[1/.]) @ ptpmeg_k2
+AMPAR_12(Y876{p/u}[1/.]), PTPMEG(b[1/.]) @ ptpmeg_k3
+AMPAR_23(Y876{p}[./1]), PTPMEG(b[./1]) @ ptpmeg_k1
+AMPAR_23(Y876{p}[1/.]), PTPMEG(b[1/.]) @ ptpmeg_k2
+AMPAR_23(Y876{p/u}[1/.]), PTPMEG(b[1/.]) @ ptpmeg_k3
+RNF(CK{Inactive}[./1] s{u0}[#]), CK(T286{p}[./1]) @ RNFCK_assoc
+RNF(CK{Inactive}[1/.] s{u0}[#]), CK(T286{p}[1/.]) @ RNFCK_dissoc
+RNF(CK{Inactive/Active}[1/.] s{u0}[#]), CK(T286{p}[1/.]) @ RNF_Activate
+E2(s{u1}[#] RNF[./1]), RNF(E2[./1] s{u0}[#]) @ 'E2 association rate'
+E2(s{u1}[#] RNF[1/.]), RNF(E2[1/.] s{u0}[#]) @ 'E2 dissociation rate'
+E2(s{u1/u0}[#] RNF[1/.]), RNF(E2[1/.] s{u0/u1}[#]) @ 'E2 ub transfer rate'
+RNF(AMPAR[./1] s{u1}[#]), AMPAR_12(K870{u0}[#] RNF[./1]) @ 'E3 bind rate'
+RNF(AMPAR[1/.] s{u1}[#]), AMPAR_12(K870{u0}[#] RNF[1/.]) @ 'E3 dissociation rate'
+RNF(AMPAR[1/.] s{u1/u0}[#]), AMPAR_12(K870{u0/u1}[#] RNF[1/.]) @ kub1
+RNF(AMPAR[./1] s{u1}[#]), AMPAR_23(K870{u0}[#] RNF[./1]) @ 'E3 bind rate'
+RNF(AMPAR[1/.] s{u1}[#]), AMPAR_23(K870{u0}[#] RNF[1/.]) @ 'E3 dissociation rate'
+RNF(AMPAR[1/.] s{u1/u0}[#]), AMPAR_23(K870{u0/u1}[#] RNF[1/.]) @ kub1
+AMPAR_12(S831{#}[#] S845{#}[#] S880{#}[#] Y876{#}[#] S818{#}[#] Open{#}[#] Glu{#}[#] Anchor{endo}[#] K868{#}[#] K870{u1}[.] K882{#}[#] DUB[#] Nedd4[#] RNF[#] pick1[#] grip[#] nsf[#])- @ kb
+AMPAR_23(S880{#}[#] Y876{#}[#] Open{#}[#] Glu{#}[#] Anchor{endo}[#] K870{u1}[.] K882{#}[#] DUB[#] Nedd4[#] RNF[#] pick1[#] grip[#] nsf[#])- @ kb
+AMPAR_12(K870{u1}[#] DUB[./1]), DUB(AMPAR[./1]) @ 'DUB bind rate'
+AMPAR_12(K870{u1}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ 'DUB dissociation rate'
+AMPAR_12(K870{u1/u0}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ kdub
+AMPAR_23(K870{u1}[#] DUB[./1]), DUB(AMPAR[./1]) @ 'DUB bind rate'
+AMPAR_23(K870{u1}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ 'DUB dissociation rate'
+AMPAR_23(K870{u1/u0}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ kdub
+RNF(CK{Active}[#] AMPAR[./1] s{u1}[#]), AMPAR_12(K870{u1}[#] RNF[./1]) @ 'E3 bind rate'
+RNF(CK{Active}[#] AMPAR[1/.] s{u1}[#]), AMPAR_12(K870{u1}[#] RNF[1/.]) @ 'E3 dissociation rate'
+RNF(AMPAR[1/.] s{u1/u0}[#]), AMPAR_12(K870{u1/u2}[#] RNF[1/.]) @ kub1
+RNF(CK{Active}[#] AMPAR[./1] s{u1}[#]), AMPAR_23(K870{u1}[#] RNF[./1]) @ 'E3 bind rate'
+RNF(CK{Active}[#] AMPAR[1/.] s{u1}[#]), AMPAR_23(K870{u1}[#] RNF[1/.]) @ 'E3 dissociation rate'
+RNF(AMPAR[1/.] s{u1/u0}[#]), AMPAR_23(K870{u1/u2}[#] RNF[1/.]) @ kub1
+AMPAR_12(S831{#}[#] S845{#}[#] S880{#}[#] Y876{#}[#] S818{#}[#] Open{#}[#] Glu{#}[#] Anchor{endo}[#] K868{#}[#] K870{u2}[.] K882{#}[#] DUB[#] Nedd4[#] RNF[#] pick1[#] grip[#] nsf[#])- @ kb
+AMPAR_23(S880{#}[#] Y876{#}[#] Open{#}[#] Glu{#}[#] Anchor{endo}[#] K870{u2}[.] K882{#}[#] DUB[#] Nedd4[#] RNF[#] pick1[#] grip[#] nsf[#])- @ kb
+AMPAR_12(K870{u2}[#] DUB[./1]), DUB(AMPAR[./1]) @ 'DUB bind rate'
+AMPAR_12(K870{u2}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ 'DUB dissociation rate'
+AMPAR_12(K870{u2/u1}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ kdub
+AMPAR_23(K870{u2}[#] DUB[./1]), DUB(AMPAR[./1]) @ 'DUB bind rate'
+AMPAR_23(K870{u2}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ 'DUB dissociation rate'
+AMPAR_23(K870{u2/u1}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ kdub
+RNF(CK{Active}[#] AMPAR[./1] s{u1}[#]), AMPAR_12(K870{u2}[#] RNF[./1]) @ 'E3 bind rate'
+RNF(CK{Active}[#] AMPAR[1/.] s{u1}[#]), AMPAR_12(K870{u2}[#] RNF[1/.]) @ 'E3 dissociation rate'
+RNF(AMPAR[1/.] s{u1/u0}[#]), AMPAR_12(K870{u2/u3}[#] RNF[1/.]) @ kub1
+AMPAR_12(S831{#}[#] S845{#}[#] S880{#}[#] Y876{#}[#] S818{#}[#] Open{#}[#] Glu{#}[#] Anchor{endo}[#] K868{#}[#] K870{u3}[.] K882{#}[#] DUB[#] Nedd4[#] RNF[#] pick1[#] grip[#] nsf[#])- @ kb
+RNF(CK{Active}[#] AMPAR[./1] s{u1}[#]), AMPAR_23(K870{u2}[#] RNF[./1]) @ 'E3 bind rate'
+RNF(CK{Active}[#] AMPAR[1/.] s{u1}[#]), AMPAR_23(K870{u2}[#] RNF[1/.]) @ 'E3 dissociation rate'
+RNF(AMPAR[1/.] s{u1/u0}[#]), AMPAR_23(K870{u2/u3}[#] RNF[1/.]) @ kub1
+AMPAR_23(S880{#}[#] Y876{#}[#] Open{#}[#] Glu{#}[#] Anchor{endo}[#] K870{u3}[.] K882{#}[#] DUB[#] Nedd4[#] RNF[#] pick1[#] grip[#] nsf[#])- @ kb
+AMPAR_12(K870{u3}[#] DUB[./1]), DUB(AMPAR[./1]) @ 'DUB bind rate'
+AMPAR_12(K870{u3}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ 'DUB dissociation rate'
+AMPAR_12(K870{u3/u2}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ kdub
+AMPAR_23(K870{u3}[#] DUB[./1]), DUB(AMPAR[./1]) @ 'DUB bind rate'
+AMPAR_23(K870{u3}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ 'DUB dissociation rate'
+AMPAR_23(K870{u3/u2}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ kdub
+RNF(CK{Active}[#] AMPAR[./1] s{u1}[#]), AMPAR_12(K870{u3}[#] RNF[./1]) @ 'E3 bind rate'
+RNF(CK{Active}[#] AMPAR[1/.] s{u1}[#]), AMPAR_12(K870{u3}[#] RNF[1/.]) @ 'E3 dissociation rate'
+RNF(AMPAR[1/.] s{u1/u0}[#]), AMPAR_12(K870{u3/u4}[#] RNF[1/.]) @ kub1
+AMPAR_12(S831{#}[#] S845{#}[#] S880{#}[#] Y876{#}[#] S818{#}[#] Open{#}[#] Glu{#}[#] Anchor{endo}[#] K868{#}[#] K870{u4}[.] K882{#}[#] DUB[#] Nedd4[#] RNF[#] pick1[#] grip[#] nsf[#])- @ kb
+RNF(CK{Active}[#] AMPAR[./1] s{u1}[#]), AMPAR_23(K870{u3}[#] RNF[./1]) @ 'E3 bind rate'
+RNF(CK{Active}[#] AMPAR[1/.] s{u1}[#]), AMPAR_23(K870{u3}[#] RNF[1/.]) @ 'E3 dissociation rate'
+RNF(AMPAR[1/.] s{u1/u0}[#]), AMPAR_23(K870{u3/u4}[#] RNF[1/.]) @ kub1
+AMPAR_23(S880{#}[#] Y876{#}[#] Open{#}[#] Glu{#}[#] Anchor{endo}[#] K870{u4}[.] K882{#}[#] DUB[#] Nedd4[#] RNF[#] pick1[#] grip[#] nsf[#])- @ kb
+AMPAR_12(K870{u4}[#] DUB[./1]), DUB(AMPAR[./1]) @ 'DUB bind rate'
+AMPAR_12(K870{u4}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ 'DUB dissociation rate'
+AMPAR_12(K870{u4/u3}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ kdub
+AMPAR_23(K870{u4}[#] DUB[./1]), DUB(AMPAR[./1]) @ 'DUB bind rate'
+AMPAR_23(K870{u4}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ 'DUB dissociation rate'
+AMPAR_23(K870{u4/u3}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ kdub
+RNF(CK{Active}[#] AMPAR[./1] s{u1}[#]), AMPAR_12(K870{u4}[#] RNF[./1]) @ 'E3 bind rate'
+RNF(CK{Active}[#] AMPAR[1/.] s{u1}[#]), AMPAR_12(K870{u4}[#] RNF[1/.]) @ 'E3 dissociation rate'
+RNF(AMPAR[1/.] s{u1/u0}[#]), AMPAR_12(K870{u4/u5}[#] RNF[1/.]) @ kub1
+AMPAR_12(S831{#}[#] S845{#}[#] S880{#}[#] Y876{#}[#] S818{#}[#] Open{#}[#] Glu{#}[#] Anchor{endo}[#] K868{#}[#] K870{u5}[.] K882{#}[#] DUB[#] Nedd4[#] RNF[#] pick1[#] grip[#] nsf[#])- @ kb
+RNF(CK{Active}[#] AMPAR[./1] s{u1}[#]), AMPAR_23(K870{u4}[#] RNF[./1]) @ 'E3 bind rate'
+RNF(CK{Active}[#] AMPAR[1/.] s{u1}[#]), AMPAR_23(K870{u4}[#] RNF[1/.]) @ 'E3 dissociation rate'
+RNF(AMPAR[1/.] s{u1/u0}[#]), AMPAR_23(K870{u4/u5}[#] RNF[1/.]) @ kub1
+AMPAR_23(S880{#}[#] Y876{#}[#] Open{#}[#] Glu{#}[#] Anchor{endo}[#] K870{u5}[.] K882{#}[#] DUB[#] Nedd4[#] RNF[#] pick1[#] grip[#] nsf[#])- @ kb
+AMPAR_12(K870{u5}[#] DUB[./1]), DUB(AMPAR[./1]) @ 'DUB bind rate'
+AMPAR_12(K870{u5}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ 'DUB dissociation rate'
+AMPAR_12(K870{u5/u4}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ kdub
+AMPAR_23(K870{u5}[#] DUB[./1]), DUB(AMPAR[./1]) @ 'DUB bind rate'
+AMPAR_23(K870{u5}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ 'DUB dissociation rate'
+AMPAR_23(K870{u5/u4}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ kdub
+E1(s{u0/u1}[#]) @ 'E1 activation rate'
+E1(s{u1/u0}[#]) @ 'E1 deactivation rate'
+E1(s{u1}[#] E2[./1]), E2(E1[./1] s{u0}[#]) @ 'E1 association rate'
+E1(s{u1}[#] E2[1/.]), E2(E1[1/.] s{u0}[#]) @ 'E1 dissociation rate'
+E1(s{u1/u0}[#] E2[1/.]), E2(E1[1/.] s{u0/u1}[#]) @ 'E1 ub transfer rate'
+E2(s{u1}[#] Nedd4[./1]), Nedd4(E2[./1] s{u0}[#]) @ 'E2 association rate'
+E2(s{u1}[#] Nedd4[1/.]), Nedd4(E2[1/.] s{u0}[#]) @ 'E2 dissociation rate'
+E2(s{u1/u0}[#] Nedd4[1/.]), Nedd4(E2[1/.] s{u0/u1}[#]) @ 'E2 ub transfer rate'
+Nedd4(Cdomain{Inactive}[./1]), CK(T286{p}[./1]) @ Nedd4_assoc
+Nedd4(Cdomain{Inactive}[1/.]), CK(T286{p}[1/.]) @ Nedd4_dissoc
+Nedd4(Cdomain{Inactive/Active}[1/.]), CK(T286{p}[1/.]) @ Nedd4_Activate
+Nedd4(Cdomain{Active}[#] s{u1}[#] AMPAR[./1]), AMPAR_12(S845{u}[#] K868{u0}[#] Nedd4[./1]) @ 'E3 bind rate'
+Nedd4(Cdomain{Active}[#] s{u1}[#] AMPAR[1/.]), AMPAR_12(S845{u}[#] K868{u0}[#] Nedd4[1/.]) @ 'E3 dissociation rate'
+Nedd4(Cdomain{Active}[#] s{u1/u0}[#] AMPAR[1/.]), AMPAR_12(K868{u0/u1}[#] Nedd4[1/.]) @ kub1
+AMPAR_12(S831{#}[#] S845{#}[#] S880{#}[#] Y876{#}[#] S818{#}[#] Open{#}[#] Glu{#}[#] Anchor{endo}[#] K868{u1}[.] K870{#}[#] K882{#}[#] DUB[#] Nedd4[#] RNF[#] pick1[#] grip[#] nsf[#])- @ kb
+DUB(AMPAR[./1]), AMPAR_12(K868{u1}[#] DUB[./1]) @ 'DUB bind rate'
+DUB(AMPAR[1/.]), AMPAR_12(K868{u1}[#] DUB[1/.]) @ 'DUB dissociation rate'
+DUB(AMPAR[1/.]), AMPAR_12(K868{u1/u0}[#] DUB[1/.]) @ kdub
+Nedd4(Cdomain{Active}[#] s{u1}[#] AMPAR[./1]), AMPAR_12(S845{u}[#] K868{u1}[#] Nedd4[./1]) @ 'E3 bind rate'
+Nedd4(Cdomain{Active}[#] s{u1}[#] AMPAR[1/.]), AMPAR_12(S845{u}[#] K868{u1}[#] Nedd4[1/.]) @ 'E3 dissociation rate'
+Nedd4(Cdomain{Active}[#] s{u1/u0}[#] AMPAR[1/.]), AMPAR_12(K868{u1/u2}[#] Nedd4[1/.]) @ kub2
+AMPAR_12(S831{#}[#] S845{#}[#] S880{#}[#] Y876{#}[#] S818{#}[#] Open{#}[#] Glu{#}[#] Anchor{endo}[#] K868{u2}[.] K870{#}[#] K882{#}[#] DUB[#] Nedd4[#] RNF[#] pick1[#] grip[#] nsf[#])- @ kb
+DUB(AMPAR[./1]), AMPAR_12(K868{u2}[#] DUB[./1]) @ 'DUB bind rate'
+DUB(AMPAR[1/.]), AMPAR_12(K868{u2}[#] DUB[1/.]) @ 'DUB dissociation rate'
+DUB(AMPAR[1/.]), AMPAR_12(K868{u2/u1}[#] DUB[1/.]) @ kdub
+Nedd4(Cdomain{Active}[#] s{u1}[#] AMPAR[./1]), AMPAR_12(S845{u}[#] K868{u2}[#] Nedd4[./1]) @ 'E3 bind rate'
+Nedd4(Cdomain{Active}[#] s{u1}[#] AMPAR[1/.]), AMPAR_12(S845{u}[#] K868{u2}[#] Nedd4[1/.]) @ 'E3 dissociation rate'
+Nedd4(Cdomain{Active}[#] s{u1/u0}[#] AMPAR[1/.]), AMPAR_12(K868{u2/u3}[#] Nedd4[1/.]) @ kub3
+AMPAR_12(S831{#}[#] S845{#}[#] S880{#}[#] Y876{#}[#] S818{#}[#] Open{#}[#] Glu{#}[#] Anchor{endo}[#] K868{u3}[.] K870{#}[#] K882{#}[#] DUB[#] Nedd4[#] RNF[#] pick1[#] grip[#] nsf[#])- @ kb
+DUB(AMPAR[./1]), AMPAR_12(K868{u3}[#] DUB[./1]) @ 'DUB bind rate'
+DUB(AMPAR[1/.]), AMPAR_12(K868{u3}[#] DUB[1/.]) @ 'DUB dissociation rate'
+DUB(AMPAR[1/.]), AMPAR_12(K868{u3/u2}[#] DUB[1/.]) @ kdub
+Nedd4(Cdomain{Active}[#] s{u1}[#] AMPAR[./1]), AMPAR_12(S845{u}[#] K868{u3}[#] Nedd4[./1]) @ 'E3 bind rate'
+Nedd4(Cdomain{Active}[#] s{u1}[#] AMPAR[1/.]), AMPAR_12(S845{u}[#] K868{u3}[#] Nedd4[1/.]) @ 'E3 dissociation rate'
+Nedd4(Cdomain{Active}[#] s{u1/u0}[#] AMPAR[1/.]), AMPAR_12(K868{u3/u4}[#] Nedd4[1/.]) @ kub4
+AMPAR_12(S831{#}[#] S845{#}[#] S880{#}[#] Y876{#}[#] S818{#}[#] Open{#}[#] Glu{#}[#] Anchor{endo}[#] K868{u4}[.] K870{#}[#] K882{#}[#] DUB[#] Nedd4[#] RNF[#] pick1[#] grip[#] nsf[#])- @ kb
+DUB(AMPAR[./1]), AMPAR_12(K868{u4}[#] DUB[./1]) @ 'DUB bind rate'
+DUB(AMPAR[1/.]), AMPAR_12(K868{u4}[#] DUB[1/.]) @ 'DUB dissociation rate'
+DUB(AMPAR[1/.]), AMPAR_12(K868{u4/u3}[#] DUB[1/.]) @ kdub
+Nedd4(Cdomain{Active}[#] s{u1}[#] AMPAR[./1]), AMPAR_12(S845{u}[#] K868{u4}[#] Nedd4[./1]) @ 'E3 bind rate'
+Nedd4(Cdomain{Active}[#] s{u1}[#] AMPAR[1/.]), AMPAR_12(S845{u}[#] K868{u4}[#] Nedd4[1/.]) @ 'E3 dissociation rate'
+Nedd4(Cdomain{Active}[#] s{u1/u0}[#] AMPAR[1/.]), AMPAR_12(K868{u4/u5}[#] Nedd4[1/.]) @ kub5
+AMPAR_12(S831{#}[#] S845{#}[#] S880{#}[#] Y876{#}[#] S818{#}[#] Open{#}[#] Glu{#}[#] Anchor{endo}[#] K868{u5}[.] K870{#}[#] K882{#}[#] DUB[#] Nedd4[#] RNF[#] pick1[#] grip[#] nsf[#])- @ kd
+DUB(AMPAR[./1]), AMPAR_12(K868{u5}[#] DUB[./1]) @ 'DUB bind rate'
+DUB(AMPAR[1/.]), AMPAR_12(K868{u5}[#] DUB[1/.]) @ 'DUB dissociation rate'
+DUB(AMPAR[1/.]), AMPAR_12(K868{u5/u4}[#] DUB[1/.]) @ kdub
+RNF(AMPAR[./1] s{u1}[#]), AMPAR_12(K882{u0}[#] RNF[./1]) @ 'E3 bind rate'
+RNF(AMPAR[1/.] s{u1}[#]), AMPAR_12(K882{u0}[#] RNF[1/.]) @ 'E3 dissociation rate'
+RNF(AMPAR[1/.] s{u1/u0}[#]), AMPAR_12(K882{u0/u1}[#] RNF[1/.]) @ kub1
+AMPAR_12(S831{#}[#] S845{#}[#] S880{#}[#] Y876{#}[#] S818{#}[#] Open{#}[#] Glu{#}[#] Anchor{endo}[#] K868{#}[#] K870{#}[#] K882{u1}[.] DUB[#] Nedd4[#] RNF[#] pick1[#] grip[#] nsf[#])- @ kb
+RNF(AMPAR[./1] s{u1}[#]), AMPAR_23(K882{u0}[#] RNF[./1]) @ 'E3 bind rate'
+RNF(AMPAR[1/.] s{u1}[#]), AMPAR_23(K882{u0}[#] RNF[1/.]) @ 'E3 dissociation rate'
+RNF(AMPAR[1/.] s{u1/u0}[#]), AMPAR_23(K882{u0/u1}[#] RNF[1/.]) @ kub1
+AMPAR_23(S880{#}[#] Y876{#}[#] Open{#}[#] Glu{#}[#] Anchor{endo}[#] K870{#}[#] K882{u1}[.] DUB[#] Nedd4[#] RNF[#] pick1[#] grip[#] nsf[#])- @ kb
+AMPAR_12(K882{u1}[#] DUB[./1]), DUB(AMPAR[./1]) @ 'DUB bind rate'
+AMPAR_12(K882{u1}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ 'DUB dissociation rate'
+AMPAR_12(K882{u1/u0}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ kdub
+AMPAR_23(K882{u1}[#] DUB[./1]), DUB(AMPAR[./1]) @ 'DUB bind rate'
+AMPAR_23(K882{u1}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ 'DUB dissociation rate'
+AMPAR_23(K882{u1/u0}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ kdub
+RNF(AMPAR[./1] s{u1}[#]), AMPAR_12(K882{u1}[#] RNF[./1]) @ 'E3 bind rate'
+RNF(AMPAR[1/.] s{u1}[#]), AMPAR_12(K882{u1}[#] RNF[1/.]) @ 'E3 dissociation rate'
+RNF(AMPAR[1/.] s{u1/u0}[#]), AMPAR_12(K882{u1/u2}[#] RNF[1/.]) @ kub1
+AMPAR_12(S831{#}[#] S845{#}[#] S880{#}[#] Y876{#}[#] S818{#}[#] Open{#}[#] Glu{#}[#] Anchor{endo}[#] K868{#}[#] K870{#}[#] K882{u2}[.] DUB[#] Nedd4[#] RNF[#] pick1[#] grip[#] nsf[#])- @ kb
+RNF(AMPAR[./1] s{u1}[#]), AMPAR_23(K882{u1}[#] RNF[./1]) @ 'E3 bind rate'
+RNF(AMPAR[1/.] s{u1}[#]), AMPAR_23(K882{u1}[#] RNF[1/.]) @ 'E3 dissociation rate'
+RNF(AMPAR[1/.] s{u1/u0}[#]), AMPAR_23(K882{u1/u2}[#] RNF[1/.]) @ kub1
+AMPAR_23(S880{#}[#] Y876{#}[#] Open{#}[#] Glu{#}[#] Anchor{endo}[#] K870{#}[#] K882{u2}[.] DUB[#] Nedd4[#] RNF[#] pick1[#] grip[#] nsf[#])- @ kb
+AMPAR_12(K882{u2}[#] DUB[./1]), DUB(AMPAR[./1]) @ 'DUB bind rate'
+AMPAR_12(K882{u2}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ 'DUB dissociation rate'
+AMPAR_12(K882{u2/u1}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ kdub
+AMPAR_23(K882{u2}[#] DUB[./1]), DUB(AMPAR[./1]) @ 'DUB bind rate'
+AMPAR_23(K882{u2}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ 'DUB dissociation rate'
+AMPAR_23(K882{u2/u1}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ kdub
+RNF(AMPAR[./1] s{u1}[#]), AMPAR_12(K882{u2}[#] RNF[./1]) @ 'E3 bind rate'
+RNF(AMPAR[1/.] s{u1}[#]), AMPAR_12(K882{u2}[#] RNF[1/.]) @ 'E3 dissociation rate'
+RNF(AMPAR[1/.] s{u1/u0}[#]), AMPAR_12(K882{u2/u3}[#] RNF[1/.]) @ kub1
+AMPAR_12(S831{#}[#] S845{#}[#] S880{#}[#] Y876{#}[#] S818{#}[#] Open{#}[#] Glu{#}[#] Anchor{endo}[#] K868{#}[#] K870{#}[#] K882{u3}[.] DUB[#] Nedd4[#] RNF[#] pick1[#] grip[#] nsf[#])- @ kb
+RNF(AMPAR[./1] s{u1}[#]), AMPAR_23(K882{u2}[#] RNF[./1]) @ 'E3 bind rate'
+RNF(AMPAR[1/.] s{u1}[#]), AMPAR_23(K882{u2}[#] RNF[1/.]) @ 'E3 dissociation rate'
+RNF(AMPAR[1/.] s{u1/u0}[#]), AMPAR_23(K882{u2/u3}[#] RNF[1/.]) @ kub1
+AMPAR_23(S880{#}[#] Y876{#}[#] Open{#}[#] Glu{#}[#] Anchor{endo}[#] K870{#}[#] K882{u3}[.] DUB[#] Nedd4[#] RNF[#] pick1[#] grip[#] nsf[#])- @ kb
+AMPAR_12(K882{u3}[#] DUB[./1]), DUB(AMPAR[./1]) @ 'DUB bind rate'
+AMPAR_12(K882{u3}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ 'DUB dissociation rate'
+AMPAR_12(K882{u3/u2}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ kdub
+AMPAR_23(K882{u3}[#] DUB[./1]), DUB(AMPAR[./1]) @ 'DUB bind rate'
+AMPAR_23(K882{u3}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ 'DUB dissociation rate'
+AMPAR_23(K882{u3/u2}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ kdub
+RNF(AMPAR[./1] s{u1}[#]), AMPAR_12(K882{u3}[#] RNF[./1]) @ 'E3 bind rate'
+RNF(AMPAR[1/.] s{u1}[#]), AMPAR_12(K882{u3}[#] RNF[1/.]) @ 'E3 dissociation rate'
+RNF(AMPAR[1/.] s{u1/u0}[#]), AMPAR_12(K882{u3/u4}[#] RNF[1/.]) @ kub1
+AMPAR_12(S831{#}[#] S845{#}[#] S880{#}[#] Y876{#}[#] S818{#}[#] Open{#}[#] Glu{#}[#] Anchor{endo}[#] K868{#}[#] K870{#}[#] K882{u4}[.] DUB[#] Nedd4[#] RNF[#] pick1[#] grip[#] nsf[#])- @ kb
+RNF(AMPAR[./1] s{u1}[#]), AMPAR_23(K882{u3}[#] RNF[./1]) @ 'E3 bind rate'
+RNF(AMPAR[1/.] s{u1}[#]), AMPAR_23(K882{u3}[#] RNF[1/.]) @ 'E3 dissociation rate'
+RNF(AMPAR[1/.] s{u1/u0}[#]), AMPAR_23(K882{u3/u4}[#] RNF[1/.]) @ kub1
+AMPAR_23(S880{#}[#] Y876{#}[#] Open{#}[#] Glu{#}[#] Anchor{endo}[#] K870{#}[#] K882{u4}[.] DUB[#] Nedd4[#] RNF[#] pick1[#] grip[#] nsf[#])- @ kb
+AMPAR_12(K882{u4}[#] DUB[./1]), DUB(AMPAR[./1]) @ 'DUB bind rate'
+AMPAR_12(K882{u4}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ 'DUB dissociation rate'
+AMPAR_12(K882{u4/u3}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ kdub
+AMPAR_23(K882{u4}[#] DUB[./1]), DUB(AMPAR[./1]) @ 'DUB bind rate'
+AMPAR_23(K882{u4}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ 'DUB dissociation rate'
+AMPAR_23(K882{u4/u3}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ kdub
+RNF(AMPAR[./1] s{u1}[#]), AMPAR_12(K882{u4}[#] RNF[./1]) @ 'E3 bind rate'
+RNF(AMPAR[1/.] s{u1}[#]), AMPAR_12(K882{u4}[#] RNF[1/.]) @ 'E3 dissociation rate'
+RNF(AMPAR[1/.] s{u1/u0}[#]), AMPAR_12(K882{u4/u5}[#] RNF[1/.]) @ kub1
+AMPAR_12(S831{#}[#] S845{#}[#] S880{#}[#] Y876{#}[#] S818{#}[#] Open{#}[#] Glu{#}[#] Anchor{endo}[#] K868{#}[#] K870{#}[#] K882{u5}[.] DUB[#] Nedd4[#] RNF[#] pick1[#] grip[#] nsf[#])- @ kd
+RNF(AMPAR[./1] s{u1}[#]), AMPAR_23(K882{u4}[#] RNF[./1]) @ 'E3 bind rate'
+RNF(AMPAR[1/.] s{u1}[#]), AMPAR_23(K882{u4}[#] RNF[1/.]) @ 'E3 dissociation rate'
+RNF(AMPAR[1/.] s{u1/u0}[#]), AMPAR_23(K882{u4/u5}[#] RNF[1/.]) @ kub1
+AMPAR_23(S880{#}[#] Y876{#}[#] Open{#}[#] Glu{#}[#] Anchor{endo}[#] K870{#}[#] K882{u5}[.] DUB[#] Nedd4[#] RNF[#] pick1[#] grip[#] nsf[#])- @ kd
+AMPAR_12(K882{u5}[#] DUB[./1]), DUB(AMPAR[./1]) @ 'DUB bind rate'
+AMPAR_12(K882{u5}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ 'DUB dissociation rate'
+AMPAR_12(K882{u5/u4}[#] DUB[1/.]), DUB(AMPAR[1/.]) @ kdub
+GluA1(b[.])+ @ (1000 / Theta)
+GluA2(b[.])+ @ (1000 / Theta)
+GluA3(b[.])+ @ (1000 / Theta)
+GluA1(b[.])-, GluA1(b[.])-, GluA1A1(b[.])+ @ 1
+GluA1(b[.])-, GluA2(b[.])-, GluA1A2(b[.])+ @ 1
+GluA2(b[.])-, GluA3(b[.])-, GluA2A3(b[.])+ @ 1
+GluA1A1(b[#])-, GluA1A1(b[#])-, AMPAR_1(S831{u}[.] S845{u}[.] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{endo}[.] K868{u0}[.] DUB[.] Nedd4[.])+ @ (1 / Theta)
+GluA1A2(b[#])-, GluA1A2(b[#])-, AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[.] Y876{u}[.] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{endo}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[.] pick1[.] grip[.] nsf[.])+ @ (3 / Theta)
+GluA2A3(b[#])-, GluA2A3(b[#])-, AMPAR_23(S880{u}[.] Y876{u}[.] Open{B}[.] Glu{g0}[.] Anchor{endo}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[.] pick1[.] grip[.] nsf[.])+ @ (3 / Theta)
+
+/*0*/%mod: (Calcium_Levels > 10) do $UPDATE cAMP_synth 20; repeat [true]
+/*1*/%mod: (Calcium_Levels < 5) do $UPDATE cAMP_synth 0.5; repeat [true]
+/*2*/%mod: alarm 0.01 [true] do $APPLY (10 * CaGlu) Ca(b[.])+; repeat [true]
+/*3*/%mod: (Glu_Trigger > 0) do $APPLY 5000 Glutamate()+; repeat [false]
+/*4*/%mod: (Glu_Trigger = 0) do $APPLY |Glutamate()| Glutamate()-; repeat [true]
+
+%init: 15 PKA_Inhibitor(b[.])
+%init: 133 NSF(ampa[.])
+%init: 228 GluA1A2(b[.])
+%init: 1
+  AMPAR_23(S880{u}[.] Y876{p}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[1] pick1[2] grip[3] nsf[.]),
+  RNF(CK{Inactive}[.] E2[.] AMPAR[1] s{u1}[.]), PICK1(ampa[2] pkc[.]),
+  GRIP(ampa[3])
+%init: 1
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[.] Y876{p}[.] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[1] pick1[2] grip[3] nsf[.]),
+  RNF(CK{Inactive}[.] E2[.] AMPAR[1] s{u1}[.]), PICK1(ampa[2] pkc[.]),
+  GRIP(ampa[3])
+%init: 1
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[.] Y876{u}[.] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K868{u0}[.] K870{u0}[.] K882{u1}[.] DUB[1] Nedd4[.] RNF[.] pick1[2] grip[4] nsf[.]),
+  DUB(AMPAR[1]), PICK1(ampa[2] pkc[3]),
+  PKC(pick1[3] Calcium{c0}[.] Location{Endo}[.]), GRIP(ampa[4])
+%init: 1
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[.] Y876{p}[1] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[.] pick1[2] grip[3] nsf[.]),
+  PTPMEG(b[1]), PICK1(ampa[2] pkc[.]), GRIP(ampa[3])
+%init: 3 RNF(CK{Inactive}[.] E2[.] AMPAR[.] s{u1}[.])
+%init: 1
+  AMPAR_23(S880{u}[.] Y876{u}[.] Open{B}[.] Glu{g0}[.] Anchor{PSD}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[.] pick1[.] grip[1] nsf[.]),
+  GRIP(ampa[1])
+%init: 4
+  AMPAR_23(S880{u}[.] Y876{u}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[.] pick1[.] grip[1] nsf[.]),
+  GRIP(ampa[1])
+%init: 2
+  AMPAR_23(S880{u}[.] Y876{p}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[.] pick1[.] grip[1] nsf[.]),
+  GRIP(ampa[1])
+%init: 3
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[.] Y876{p}[.] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{PSD}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[.] pick1[.] grip[1] nsf[.]),
+  GRIP(ampa[1])
+%init: 4
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[.] Y876{u}[.] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[.] pick1[.] grip[1] nsf[.]),
+  GRIP(ampa[1])
+%init: 10
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[.] Y876{p}[.] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[.] pick1[.] grip[1] nsf[.]),
+  GRIP(ampa[1])
+%init: 2 GRIP(ampa[.])
+%init: 125 PTPMEG(b[.])
+%init: 1
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[.] Y876{u}[.] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{PSD}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[1] RNF[.] pick1[2] grip[3] nsf[.]),
+  Nedd4(Cdomain{Active}[.] E2[.] s{u1}[.] AMPAR[1]), PICK1(ampa[2] pkc[.]),
+  GRIP(ampa[3])
+%init: 1
+  CaM(ck[1] calcium{c0}[23]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[22] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[21] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.]), CaM(ck[21] calcium{c0}[.]),
+  CaM(ck[22] calcium{c0}[.]), CaNAB(b[.] calcium{c2}[23])
+%init: 1
+  CaM(ck[1] calcium{c2}[22]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[21] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.]), CaM(ck[21] calcium{c2}[.]),
+  CaNAB(b[.] calcium{c4}[22])
+%init: 1
+  CaM(ck[1] calcium{c2}[22]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[21] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{p}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.]), CaM(ck[21] calcium{c2}[.]),
+  CaNAB(b[.] calcium{c2}[22])
+%init: 1
+  CaM(ck[1] calcium{c3}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[21] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c3}[.]), CaM(ck[21] calcium{c2}[22]),
+  CaNAB(b[.] calcium{c4}[22])
+%init: 1
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[21] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.]), CaM(ck[21] calcium{c3}[22]),
+  CaNAB(b[.] calcium{c2}[22])
+%init: 1
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[21]), CaNAB(b[.] calcium{c4}[21])
+%init: 1
+  CaM(ck[1] calcium{c0}[21]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.]), CaNAB(b[.] calcium{c4}[21])
+%init: 1
+  CaM(ck[1] calcium{c0}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[21]), CaNAB(b[.] calcium{c2}[21])
+%init: 1
+  CaM(ck[1] calcium{c2}[21]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.]), CaNAB(b[.] calcium{c2}[21])
+%init: 1
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{p}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[21]), CaNAB(b[.] calcium{c2}[21])
+%init: 1
+  CaM(ck[1] calcium{c3}[21]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.]), CaNAB(b[.] calcium{c4}[21])
+%init: 1
+  CaM(ck[1] calcium{c0}[20]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaNAB(b[.] calcium{c4}[20])
+%init: 1
+  CaM(ck[1] calcium{c2}[20]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaNAB(b[.] calcium{c4}[20])
+%init: 1
+  CaM(ck[1] calcium{c3}[20]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaNAB(b[.] calcium{c4}[20])
+%init: 2
+  CaM(ck[1] calcium{c0}[20]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaNAB(b[.] calcium{c2}[20])
+%init: 1
+  CaM(ck[1] calcium{c0}[20]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaNAB(b[.] calcium{c4}[20])
+%init: 2
+  CaM(ck[1] calcium{c2}[20]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaNAB(b[.] calcium{c4}[20])
+%init: 1
+  CaM(ck[1] calcium{c2}[20]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaNAB(b[.] calcium{c2}[20])
+%init: 6 Nedd4(Cdomain{Active}[.] E2[.] s{u1}[.] AMPAR[.])
+%init: 4 Nedd4(Cdomain{Inactive}[.] E2[.] s{u1}[.] AMPAR[.])
+%init: 1
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[.] Y876{u}[1] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[2] pick1[3] grip[4] nsf[.]),
+  SFK(b[1]), RNF(CK{Inactive}[.] E2[.] AMPAR[2] s{u1}[.]),
+  PICK1(ampa[3] pkc[.]), GRIP(ampa[4])
+%init: 1
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[22] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[21] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.]), CaM(ck[21] calcium{c0}[.]),
+  CaM(ck[22] calcium{c0}[.])
+%init: 1
+  CaM(ck[1] calcium{c3}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[22] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[21] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.]), CaM(ck[21] calcium{c2}[.]),
+  CaM(ck[22] calcium{c2}[.])
+%init: 1
+  CaM(ck[1] calcium{c0}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[22] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[21] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.]), CaM(ck[21] calcium{c3}[.]),
+  CaM(ck[22] calcium{c2}[.])
+%init: 1
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[21] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.]), CaM(ck[21] calcium{c2}[.])
+%init: 1
+  CaM(ck[1] calcium{c3}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[21] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.]), CaM(ck[21] calcium{c2}[.])
+%init: 1
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[21] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.]), CaM(ck[21] calcium{c3}[.])
+%init: 1
+  CaM(ck[1] calcium{c0}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[21] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c0}[.]), CaM(ck[21] calcium{c2}[.])
+%init: 1
+  CaM(ck[1] calcium{c0}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[21] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.]), CaM(ck[21] calcium{c3}[.])
+%init: 1
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[21] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.]), CaM(ck[21] calcium{c2}[.])
+%init: 1
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[21] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.]), CaM(ck[21] calcium{c0}[.])
+%init: 1
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[21] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c0}[.]), CaM(ck[21] calcium{c3}[.])
+%init: 1
+  CaM(ck[1] calcium{c3}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[21] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.]), CaM(ck[21] calcium{c2}[.])
+%init: 1
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[21] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.]), CaM(ck[21] calcium{c2}[.])
+%init: 1
+  CaM(ck[1] calcium{c3}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[21] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.]), CaM(ck[21] calcium{c0}[.])
+%init: 1
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[21] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c0}[.]), CaM(ck[21] calcium{c2}[.])
+%init: 1
+  CaM(ck[1] calcium{c0}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[21] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c3}[.]), CaM(ck[21] calcium{c2}[.])
+%init: 1
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[21] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[20] nedd4[.] T286{p}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{p}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{p}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.]), CaM(ck[21] calcium{c2}[.])
+%init: 1
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[21] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c0}[.]), CaM(ck[21] calcium{c2}[.])
+%init: 1
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[21] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.]), CaM(ck[21] calcium{c0}[.])
+%init: 1
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[21] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.]), CaM(ck[21] calcium{c2}[.])
+%init: 1
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[21] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.]), CaM(ck[21] calcium{c2}[.])
+%init: 1
+  CaM(ck[1] calcium{c3}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[21] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.]), CaM(ck[21] calcium{c2}[.])
+%init: 1
+  CaM(ck[1] calcium{c3}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[21] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.]), CaM(ck[21] calcium{c2}[.])
+%init: 1
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[21] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.]), CaM(ck[21] calcium{c2}[.])
+%init: 1
+  CaM(ck[1] calcium{c3}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[21] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.]), CaM(ck[21] calcium{c2}[.])
+%init: 1
+  CaM(ck[1] calcium{c0}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[21] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.]), CaM(ck[21] calcium{c2}[.])
+%init: 1
+  CaM(ck[1] calcium{c0}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.])
+%init: 1
+  CaM(ck[1] calcium{c4}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c3}[.])
+%init: 1
+  CaM(ck[1] calcium{c0}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c3}[.])
+%init: 1
+  CaM(ck[1] calcium{c3}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.])
+%init: 1
+  CaM(ck[1] calcium{c0}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c3}[.])
+%init: 1
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c0}[.])
+%init: 1
+  CaM(ck[1] calcium{c0}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.])
+%init: 1
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c3}[.])
+%init: 1
+  CaM(ck[1] calcium{c3}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c0}[.])
+%init: 1
+  CaM(ck[1] calcium{c3}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c0}[.])
+%init: 2
+  CaM(ck[1] calcium{c3}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.])
+%init: 2
+  CaM(ck[1] calcium{c0}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.])
+%init: 1
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.])
+%init: 6
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.])
+%init: 2
+  CaM(ck[1] calcium{c0}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.])
+%init: 3
+  CaM(ck[1] calcium{c0}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c0}[.])
+%init: 1
+  CaM(ck[1] calcium{c0}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.])
+%init: 2
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.])
+%init: 1
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{p}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[20] nedd4[.] T286{p}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c0}[.])
+%init: 1
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c3}[.])
+%init: 1
+  CaM(ck[1] calcium{c4}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c0}[.])
+%init: 2
+  CaM(ck[1] calcium{c0}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.])
+%init: 5
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.])
+%init: 1
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{p}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c3}[.])
+%init: 1
+  CaM(ck[1] calcium{c3}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.])
+%init: 1
+  CaM(ck[1] calcium{c0}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.])
+%init: 1
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c4}[.])
+%init: 2
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c0}[.])
+%init: 3
+  CaM(ck[1] calcium{c0}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.])
+%init: 1
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.])
+%init: 4
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.])
+%init: 1
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c0}[.])
+%init: 2
+  CaM(ck[1] calcium{c0}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.])
+%init: 1
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c4}[.])
+%init: 1
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c0}[.])
+%init: 2
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c0}[.])
+%init: 2
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c3}[.])
+%init: 2
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c3}[.])
+%init: 1
+  CaM(ck[1] calcium{c3}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.])
+%init: 2
+  CaM(ck[1] calcium{c3}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.])
+%init: 5
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.])
+%init: 1
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c4}[.])
+%init: 4
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.])
+%init: 3
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.])
+%init: 3
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c3}[.])
+%init: 1
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c3}[.])
+%init: 1
+  CaM(ck[1] calcium{c3}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.])
+%init: 1
+  CaM(ck[1] calcium{c0}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c3}[.])
+%init: 6
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.])
+%init: 3
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c0}[.])
+%init: 3
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.])
+%init: 2
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c0}[.])
+%init: 2
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c2}[.])
+%init: 1
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[20] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CaM(ck[20] calcium{c4}[.])
+%init: 1
+  CaM(ck[1] calcium{c3}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{p}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{p}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.])
+%init: 1
+  CaM(ck[1] calcium{c0}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{p}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.])
+%init: 1
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{p}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{p}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.])
+%init: 1
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{p}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{p}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.])
+%init: 1
+  CaM(ck[1] calcium{c3}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{p}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.])
+%init: 13
+  CaM(ck[1] calcium{c0}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.])
+%init: 16
+  CaM(ck[1] calcium{c3}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.])
+%init: 1
+  CaM(ck[1] calcium{c0}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{p}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.])
+%init: 2
+  CaM(ck[1] calcium{c4}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.])
+%init: 14
+  CaM(ck[1] calcium{c0}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.])
+%init: 53
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.])
+%init: 56
+  CaM(ck[1] calcium{c2}[.]),
+  CK(a[2] b[6] c[10] d[.] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[.] d[10] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.])
+%init: 16
+  CaM(ck[1] calcium{c3}[.]),
+  CK(a[2] b[6] c[.] d[10] cam[1] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[.] d[12] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[.] d[14] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[4] c[.] d[16] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[7] b[5] c[.] d[19] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[7] c[.] d[8] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[9] b[17] c[8] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[11] b[9] c[10] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[13] b[11] c[12] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[15] b[13] c[14] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[18] b[15] c[16] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[18] c[19] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.])
+%init: 2
+  CK(a[1] b[5] c[9] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[2] b[1] c[11] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[13] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[15] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[4] c[18] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[6] c[7] d[.] cam[.] nedd4[.] T286{p}[.] T305{u}[.] T306{u}[.]),
+  CK(a[8] b[16] c[.] d[7] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[10] b[8] c[.] d[9] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[12] b[10] c[.] d[11] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[14] b[12] c[.] d[13] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[14] c[.] d[15] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[16] b[17] c[.] d[18] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.])
+%init: 3
+  CK(a[1] b[5] c[9] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[2] b[1] c[11] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[13] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[15] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[4] c[18] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[6] c[7] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[8] b[16] c[.] d[7] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[10] b[8] c[.] d[9] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[12] b[10] c[.] d[11] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[14] b[12] c[.] d[13] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[14] c[.] d[15] cam[.] nedd4[.] T286{p}[.] T305{u}[.] T306{u}[.]),
+  CK(a[16] b[17] c[.] d[18] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.])
+%init: 170
+  CK(a[1] b[5] c[9] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[2] b[1] c[11] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[3] b[2] c[13] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[4] b[3] c[15] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[6] b[4] c[18] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[5] b[6] c[7] d[.] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[8] b[16] c[.] d[7] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[10] b[8] c[.] d[9] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[12] b[10] c[.] d[11] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[14] b[12] c[.] d[13] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[17] b[14] c[.] d[15] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.]),
+  CK(a[16] b[17] c[.] d[18] cam[.] nedd4[.] T286{u}[.] T305{u}[.] T306{u}[.])
+%init: 1
+  AMPAR_23(S880{u}[1] Y876{u}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[.] pick1[5] grip[6] nsf[.]),
+  PKC(pick1[2] Calcium{c0}[1] Location{Endo}[.]), PICK1(ampa[3] pkc[2]),
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[.] Y876{p}[.] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{PSD}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[.] pick1[3] grip[4] nsf[.]),
+  GRIP(ampa[4]), PICK1(ampa[5] pkc[.]), GRIP(ampa[6])
+%init: 1
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[.] Y876{p}[1] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{PSD}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[2] pick1[.] grip[3] nsf[.]),
+  PTPMEG(b[1]), RNF(CK{Inactive}[.] E2[.] AMPAR[2] s{u1}[.]), GRIP(ampa[3])
+%init: 1
+  AMPAR_23(S880{u}[.] Y876{p}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[.] pick1[1] grip[3] nsf[.]),
+  PICK1(ampa[1] pkc[2]), PKC(pick1[2] Calcium{c0}[.] Location{Endo}[.]),
+  GRIP(ampa[3])
+%init: 1
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[1] Y876{u}[.] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[.] pick1[.] grip[3] nsf[.]),
+  PKC(pick1[2] Calcium{c0}[1] Location{Endo}[.]), PICK1(ampa[.] pkc[2]),
+  GRIP(ampa[3])
+%init: 1
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[.] Y876{u}[.] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[.] pick1[1] grip[3] nsf[.]),
+  PICK1(ampa[1] pkc[2]), PKC(pick1[2] Calcium{c1}[.] Location{Endo}[.]),
+  GRIP(ampa[3])
+%init: 2
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[.] Y876{p}[.] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[.] pick1[1] grip[3] nsf[.]),
+  PICK1(ampa[1] pkc[2]), PKC(pick1[2] Calcium{c0}[.] Location{Endo}[.]),
+  GRIP(ampa[3])
+%init: 2
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[.] Y876{u}[.] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[.] pick1[1] grip[3] nsf[.]),
+  PICK1(ampa[1] pkc[2]), PKC(pick1[2] Calcium{c0}[.] Location{Endo}[.]),
+  GRIP(ampa[3])
+%init: 1 PKC(pick1[.] Calcium{c2}[.] Location{Membrane}[.])
+%init: 1 PKC(pick1[.] Calcium{c1}[.] Location{Endo}[.])
+%init: 3 PKC(pick1[.] Calcium{c0}[.] Location{Endo}[.])
+%init: 1 PKC(pick1[.] Calcium{c3}[.] Location{Membrane}[.])
+%init: 136 GluA1A1(b[.])
+%init: 1
+  AMPAR_23(S880{u}[1] Y876{u}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[.] pick1[6] grip[7] nsf[.]),
+  PKC(pick1[2] Calcium{c0}[1] Location{Endo}[.]), PICK1(ampa[3] pkc[2]),
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[.] Y876{u}[4] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{PSD}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[.] pick1[3] grip[5] nsf[.]),
+  SFK(b[4]), GRIP(ampa[5]), PICK1(ampa[6] pkc[.]), GRIP(ampa[7])
+%init: 1
+  AMPAR_23(S880{u}[1] Y876{u}[3] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[.] pick1[.] grip[4] nsf[.]),
+  PKC(pick1[2] Calcium{c0}[1] Location{Endo}[.]), PICK1(ampa[.] pkc[2]),
+  SFK(b[3]), GRIP(ampa[4])
+%init: 1
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[.] Y876{u}[.] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[1] pick1[2] grip[8] nsf[.]),
+  RNF(CK{Inactive}[.] E2[.] AMPAR[1] s{u1}[.]), PICK1(ampa[2] pkc[3]),
+  PKC(pick1[3] Calcium{c0}[4] Location{Endo}[.]),
+  AMPAR_23(S880{u}[4] Y876{p}[5] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[.] pick1[6] grip[7] nsf[.]),
+  PTPMEG(b[5]), PICK1(ampa[6] pkc[.]), GRIP(ampa[7]), GRIP(ampa[8])
+%init: 16 DUB(AMPAR[.])
+%init: 1
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[1] Y876{p}[3] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[4] pick1[.] grip[5] nsf[.]),
+  PKC(pick1[2] Calcium{c0}[1] Location{Endo}[.]), PICK1(ampa[.] pkc[2]),
+  PTPMEG(b[3]), RNF(CK{Inactive}[.] E2[.] AMPAR[4] s{u1}[.]), GRIP(ampa[5])
+%init: 1
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[1] Y876{p}[.] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[.] pick1[3] grip[5] nsf[.]),
+  PKC(pick1[2] Calcium{c0}[1] Location{Endo}[.]), PICK1(ampa[.] pkc[2]),
+  PICK1(ampa[3] pkc[4]), PKC(pick1[4] Calcium{c0}[.] Location{Endo}[.]),
+  GRIP(ampa[5])
+%init: 1
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[.] Y876{p}[1] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[2] RNF[.] pick1[3] grip[5] nsf[.]),
+  PTPMEG(b[1]), Nedd4(Cdomain{Active}[.] E2[.] s{u1}[.] AMPAR[2]),
+  PICK1(ampa[3] pkc[4]), PKC(pick1[4] Calcium{c0}[.] Location{Endo}[.]),
+  GRIP(ampa[5])
+%init: 1
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[1] Y876{p}[.] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K868{u0}[.] K870{u1}[.] K882{u0}[.] DUB[3] Nedd4[.] RNF[.] pick1[4] grip[5] nsf[.]),
+  PKC(pick1[2] Calcium{c3}[1] Location{Membrane}[.]), PICK1(ampa[.] pkc[2]),
+  DUB(AMPAR[3]), PICK1(ampa[4] pkc[.]), GRIP(ampa[5])
+%init: 2 CaM(ck[.] calcium{c0}[1]), CaNAB(b[.] calcium{c2}[1])
+%init: 3 CaM(ck[.] calcium{c3}[1]), CaNAB(b[.] calcium{c2}[1])
+%init: 16 CaM(ck[.] calcium{c2}[1]), CaNAB(b[.] calcium{c2}[1])
+%init: 5 CaM(ck[.] calcium{c3}[1]), CaNAB(b[.] calcium{c4}[1])
+%init: 11 CaM(ck[.] calcium{c2}[1]), CaNAB(b[.] calcium{c4}[1])
+%init: 3 CaM(ck[.] calcium{c0}[1]), CaNAB(b[.] calcium{c4}[1])
+%init: 1
+  AMPAR_23(S880{u}[.] Y876{p}[.] Open{B}[.] Glu{g0}[.] Anchor{PSD}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[.] pick1[1] grip[2] nsf[.]),
+  PICK1(ampa[1] pkc[.]), GRIP(ampa[2])
+%init: 3
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[.] Y876{p}[.] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{PSD}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[.] pick1[1] grip[2] nsf[.]),
+  PICK1(ampa[1] pkc[.]), GRIP(ampa[2])
+%init: 3
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[.] Y876{u}[.] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[.] pick1[1] grip[2] nsf[.]),
+  PICK1(ampa[1] pkc[.]), GRIP(ampa[2])
+%init: 1
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[.] Y876{p}[.] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[.] pick1[1] grip[2] nsf[.]),
+  PICK1(ampa[1] pkc[.]), GRIP(ampa[2])
+%init: 148 CaM(ck[.] calcium{c3}[.])
+%init: 199 CaM(ck[.] calcium{c0}[.])
+%init: 699 CaM(ck[.] calcium{c2}[.])
+%init: 67 PP2A(b[.])
+%init: 108 I1(Phos{u}[.] b[.])
+%init: 108 PP1(b[.])
+%init: 12 PSD()
+%init: 1
+  AMPAR_23(S880{u}[.] Y876{u}[1] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[.] pick1[2] grip[3] nsf[.]),
+  SFK(b[1]), PICK1(ampa[2] pkc[.]), GRIP(ampa[3])
+%init: 1
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[.] Y876{u}[1] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[.] pick1[2] grip[3] nsf[.]),
+  SFK(b[1]), PICK1(ampa[2] pkc[.]), GRIP(ampa[3])
+%init: 33 SFK(b[.])
+%init: 2
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[.] Y876{u}[.] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[1] pick1[.] grip[2] nsf[.]),
+  RNF(CK{Inactive}[.] E2[.] AMPAR[1] s{u1}[.]), GRIP(ampa[2])
+%init: 3
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[.] Y876{p}[.] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[1] pick1[.] grip[2] nsf[.]),
+  RNF(CK{Inactive}[.] E2[.] AMPAR[1] s{u1}[.]), GRIP(ampa[2])
+%init: 1
+  AMPAR_23(S880{u}[.] Y876{p}[1] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[.] pick1[.] grip[2] nsf[.]),
+  PTPMEG(b[1]), GRIP(ampa[2])
+%init: 1
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[.] Y876{p}[1] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[.] pick1[.] grip[2] nsf[.]),
+  PTPMEG(b[1]), GRIP(ampa[2])
+%init: 1
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[.] Y876{u}[.] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[1] RNF[2] pick1[3] grip[4] nsf[.]),
+  Nedd4(Cdomain{Active}[.] E2[.] s{u1}[.] AMPAR[1]),
+  RNF(CK{Inactive}[.] E2[.] AMPAR[2] s{u1}[.]), PICK1(ampa[3] pkc[.]),
+  GRIP(ampa[4])
+%init: 1
+  PICK1(ampa[.] pkc[1]), PKC(pick1[1] Calcium{c2}[.] Location{Membrane}[.])
+%init: 8
+  PICK1(ampa[.] pkc[1]), PKC(pick1[1] Calcium{c0}[.] Location{Endo}[.])
+%init: 1
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[.] Y876{p}[.] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[1] RNF[.] pick1[.] grip[2] nsf[.]),
+  Nedd4(Cdomain{Active}[.] E2[.] s{u1}[.] AMPAR[1]), GRIP(ampa[2])
+%init: 1
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[.] Y876{u}[1] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[2] pick1[.] grip[3] nsf[.]),
+  SFK(b[1]), RNF(CK{Inactive}[.] E2[.] AMPAR[2] s{u1}[.]), GRIP(ampa[3])
+%init: 112 E1(s{u1}[.] E2[.])
+%init: 68 E1(s{u0}[.] E2[.])
+%init: 1
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[1] Y876{p}[.] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[5] pick1[6] grip[7] nsf[.]),
+  PKC(pick1[2] Calcium{c0}[1] Location{Endo}[.]), PICK1(ampa[3] pkc[2]),
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[.] Y876{u}[.] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[.] pick1[3] grip[4] nsf[.]),
+  GRIP(ampa[4]), RNF(CK{Inactive}[.] E2[.] AMPAR[5] s{u1}[.]),
+  PICK1(ampa[6] pkc[.]), GRIP(ampa[7])
+%init: 200 GluA2A3(b[.])
+%init: 1
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[1] Y876{u}[10] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[11] RNF[12] pick1[13] grip[14] nsf[.]),
+  PKC(pick1[2] Calcium{c1}[1] Location{Membrane}[.]), PICK1(ampa[3] pkc[2]),
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[4] Y876{p}[.] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[8] RNF[.] pick1[3] grip[9] nsf[.]),
+  PKC(pick1[5] Calcium{c0}[4] Location{Endo}[.]), PICK1(ampa[6] pkc[5]),
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[.] Y876{p}[.] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{PSD}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[.] pick1[6] grip[7] nsf[.]),
+  GRIP(ampa[7]), Nedd4(Cdomain{Active}[.] E2[.] s{u1}[.] AMPAR[8]),
+  GRIP(ampa[9]), SFK(b[10]),
+  Nedd4(Cdomain{Active}[.] E2[.] s{u1}[.] AMPAR[11]),
+  RNF(CK{Inactive}[.] E2[.] AMPAR[12] s{u1}[.]), PICK1(ampa[13] pkc[.]),
+  GRIP(ampa[14])
+%init: 1
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[.] Y876{p}[1] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[.] pick1[2] grip[4] nsf[.]),
+  PTPMEG(b[1]), PICK1(ampa[2] pkc[3]),
+  PKC(pick1[3] Calcium{c0}[.] Location{Endo}[.]), GRIP(ampa[4])
+%init: 1
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[1] Y876{p}[.] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[.] RNF[.] pick1[.] grip[2] nsf[.]),
+  PKC(pick1[.] Calcium{c0}[1] Location{Endo}[.]), GRIP(ampa[2])
+%init: 1
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[.] Y876{p}[.] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[1] RNF[.] pick1[2] grip[4] nsf[.]),
+  Nedd4(Cdomain{Active}[.] E2[.] s{u1}[.] AMPAR[1]), PICK1(ampa[2] pkc[3]),
+  PKC(pick1[3] Calcium{c0}[.] Location{Endo}[.]), GRIP(ampa[4])
+%init: 180 E2(E1[.] s{u1}[.] Nedd4[.] RNF[.])
+%init: 25 PICK1(ampa[.] pkc[.])
+%init: 72 GluA2(b[.])
+%init: 1 R2C2(cAMP{c1}[.] C{c2}[.])
+%init: 29 R2C2(cAMP{c0}[.] C{c2}[.])
+%init: 1
+  AMPAR_12(S831{u}[.] S845{u}[.] S880{u}[1] Y876{p}[.] S818{u}[.] Open{B}[.] Glu{g0}[.] Anchor{X}[.] K868{u0}[.] K870{u0}[.] K882{u0}[.] DUB[.] Nedd4[3] RNF[.] pick1[4] grip[6] nsf[.]),
+  PKC(pick1[2] Calcium{c0}[1] Location{Endo}[.]), PICK1(ampa[.] pkc[2]),
+  Nedd4(Cdomain{Active}[.] E2[.] s{u1}[.] AMPAR[3]), PICK1(ampa[4] pkc[5]),
+  PKC(pick1[5] Calcium{c0}[.] Location{Endo}[.]), GRIP(ampa[6])
+
+%mod: [E] = 531881453 do $STOP;

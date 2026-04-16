@@ -1,0 +1,9 @@
+condition,protocol,path,observables,data_rows,expected_rows,start_time,end_time,target_time,monotonic_time,finite_key_metrics,complete
+calcium_only,single_theta,/Users/zhaochenghang/Desktop/CMML_pj/AMPA_miniproject_demo_submission/results/slot_protocol_runs_serial/calcium_only/single_theta/slot_single_theta_calcium_only.csv,132,201,201,0.0,20.0,20.0,yes,yes,yes
+paired_ca_glu,single_theta,/Users/zhaochenghang/Desktop/CMML_pj/AMPA_miniproject_demo_submission/results/slot_protocol_runs_serial/paired_ca_glu/single_theta/slot_single_theta_paired_ca_glu.csv,132,201,201,0.0,20.0,20.0,yes,yes,yes
+calcium_only,ctheta,/Users/zhaochenghang/Desktop/CMML_pj/AMPA_miniproject_demo_submission/results/slot_protocol_runs_serial/calcium_only/ctheta/slot_ctheta_calcium_only.csv,132,251,251,0.0,50.0,50.0,yes,yes,yes
+paired_ca_glu,ctheta,/Users/zhaochenghang/Desktop/CMML_pj/AMPA_miniproject_demo_submission/results/slot_protocol_runs_serial/paired_ca_glu/ctheta/slot_ctheta_paired_ca_glu.csv,132,251,251,0.0,50.0,50.0,yes,yes,yes
+calcium_only,hfs,/Users/zhaochenghang/Desktop/CMML_pj/AMPA_miniproject_demo_submission/results/slot_protocol_runs_serial/calcium_only/hfs/slot_hfs_calcium_only.csv,132,201,201,0.0,20.0,20.0,yes,yes,yes
+paired_ca_glu,hfs,/Users/zhaochenghang/Desktop/CMML_pj/AMPA_miniproject_demo_submission/results/slot_protocol_runs_serial/paired_ca_glu/hfs/slot_hfs_paired_ca_glu.csv,132,201,201,0.0,20.0,20.0,yes,yes,yes
+calcium_only,weak_ltp,/Users/zhaochenghang/Desktop/CMML_pj/AMPA_miniproject_demo_submission/results/slot_protocol_runs_serial/calcium_only/weak_ltp/slot_weak_ltp_calcium_only.csv,132,401,401,0.0,400.0,400.0,yes,yes,yes
+paired_ca_glu,weak_ltp,/Users/zhaochenghang/Desktop/CMML_pj/AMPA_miniproject_demo_submission/results/slot_protocol_runs_serial/paired_ca_glu/weak_ltp/slot_weak_ltp_paired_ca_glu.csv,132,401,401,0.0,400.0,400.0,yes,yes,yes
