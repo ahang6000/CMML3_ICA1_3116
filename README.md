@@ -53,8 +53,10 @@ The following tools are sufficient to reproduce the packaged outputs:
 
 Example environment check:
 
+Replace `/path/to/CMML3_ICA1_3116` with the local path of your cloned repository.
+
 ```bash
-cd "/Users/zhaochenghang/Desktop/CMML_pj/Final_submission"
+cd "/path/to/CMML3_ICA1_3116"
 eval $(opam env)
 KaSim --version
 KaSa --version
@@ -67,7 +69,7 @@ python3 -c "import pandas, numpy, matplotlib, PIL; print('Python packages OK')"
 If you only want to regenerate the submission figures from the archived data, run:
 
 ```bash
-cd "/Users/zhaochenghang/Desktop/CMML_pj/Final_submission"
+cd "/path/to/CMML3_ICA1_3116"
 python3 Analysis_code/analysis/export_metrics_tables.py
 python3 Analysis_code/figures/build_main_figure1.py
 python3 Analysis_code/figures/build_figure2_panels.py
@@ -91,7 +93,7 @@ These commands are fully portable within this package and can be copied directly
 ### 1. Slot model, `stim_ca = 60`, `weakLTP`
 
 ```bash
-cd "/Users/zhaochenghang/Desktop/CMML_pj/Final_submission"
+cd "/path/to/CMML3_ICA1_3116"
 mkdir -p Demo_runs/slot_weakltp_60
 KaSim -mode batch -l 1235 -p 1 \
   -d Demo_runs/slot_weakltp_60 \
@@ -108,7 +110,7 @@ KaSim -mode batch -l 1235 -p 1 \
 ### 2. Slot model, `stim_ca = 250`, `weakLTP`
 
 ```bash
-cd "/Users/zhaochenghang/Desktop/CMML_pj/Final_submission"
+cd "/path/to/CMML3_ICA1_3116"
 mkdir -p Demo_runs/slot_weakltp_250
 KaSim -mode batch -l 1235 -p 1 \
   -d Demo_runs/slot_weakltp_250 \
@@ -125,7 +127,7 @@ KaSim -mode batch -l 1235 -p 1 \
 ### 3. Receptor model, `stim_ca = 60`, `sTheta`
 
 ```bash
-cd "/Users/zhaochenghang/Desktop/CMML_pj/Final_submission"
+cd "/path/to/CMML3_ICA1_3116"
 mkdir -p Demo_runs/receptor_stheta_60
 KaSim -mode batch -l 1235 -p 1 \
   -d Demo_runs/receptor_stheta_60 \
@@ -142,7 +144,7 @@ KaSim -mode batch -l 1235 -p 1 \
 ### 4. Exocytosis model, `stim_ca = 60`, `cTheta`
 
 ```bash
-cd "/Users/zhaochenghang/Desktop/CMML_pj/Final_submission"
+cd "/path/to/CMML3_ICA1_3116"
 mkdir -p Demo_runs/exocytosis_ctheta_60
 KaSim -mode batch -l 1235 -p 1 \
   -d Demo_runs/exocytosis_ctheta_60 \
@@ -161,7 +163,7 @@ KaSim -mode batch -l 1235 -p 1 \
 To validate that the portable analysis code works after download:
 
 ```bash
-cd "/Users/zhaochenghang/Desktop/CMML_pj/Final_submission"
+cd "/path/to/CMML3_ICA1_3116"
 python3 Analysis_code/analysis/export_metrics_tables.py
 python3 Analysis_code/figures/build_main_figure1.py
 python3 Analysis_code/figures/build_figure2_panels.py
